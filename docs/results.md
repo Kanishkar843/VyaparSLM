@@ -64,22 +64,89 @@ Recorded runtime for the latest attempt was 331.8 s and peak sampled process wor
 Recovery checkpoints were saved every 2 updates, validation ran every 8 updates plus the final update, and the available RAM floor was 1024 MiB.
 Validation selected `runs/qwen-train/checkpoint-000056` at global step 56 with mean completion loss 0.144121. The held-out scores use the frozen checkpoint.
 
+### Held-out evaluation
+
+Raw intent credits a known intent in a decoded object. Contract intent requires validation of the full proposal. The classical baseline supplies intent labels only. F1 values are shown as percentages.
+
+| Run | Rows | Raw intent | Contract intent | Macro-F1 | Entity P | Entity R | Entity F1 | JSON valid | Schema valid | Exact match | Clarification F1 | Action accuracy | Unsafe routes | Unsupported routes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Classical intent labels | 67 | 70.1% | — | — | — | — | — | — | — | — | — | — | — | — |
+| Qwen zero-shot strict raw | 67 | 0.0% | 0.0% | 0.0% | — | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0 | 0 |
+| Qwen zero-shot fence diagnostic | 67 | 6.0% | 4.5% | 1.2% | — | — | 8.6% | 100.0% | 68.7% | 1.5% | — | — | — | — |
+| Selected LoRA strict raw | 67 | 56.7% | 52.2% | 24.6% | 25.0% | 4.2% | 7.1% | 100.0% | 83.6% | 52.2% | 0.0% | 59.7% | 1 | 1 |
+| Selected LoRA fence diagnostic | 67 | 56.7% | 52.2% | 24.6% | 25.0% | 4.2% | 7.1% | 100.0% | 83.6% | 52.2% | 0.0% | 59.7% | 1 | 1 |
+
+Unwrap one complete outer Markdown json fence around an object. Score the result with the same JSON parser and schema.
+
+#### Selected checkpoint strict raw by language and source
+
+| Slice | Rows | Raw intent | Contract intent | Macro-F1 | Entity P | Entity R | Entity F1 | JSON valid | Schema valid | Exact match | Clarification F1 | Action accuracy | Unsafe routes | Unsupported routes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| English | 28 | 78.6% | 67.9% | 28.9% | 100.0% | 12.5% | 22.2% | 100.0% | 82.1% | 67.9% | 0.0% | 67.9% | 0 | 0 |
+| Tamil | 28 | 46.4% | 46.4% | 16.5% | 0.0% | 0.0% | 0.0% | 100.0% | 78.6% | 46.4% | 0.0% | 57.1% | 1 | 1 |
+| Synthetic Tanglish | 11 | 27.3% | 27.3% | 22.2% | 0.0% | 0.0% | 0.0% | 100.0% | 100.0% | 27.3% | 0.0% | 45.5% | 0 | 0 |
+| MASSIVE | 34 | 82.4% | 82.4% | 78.3% | — | — | — | 100.0% | 85.3% | 82.4% | — | 85.3% | 0 | 0 |
+| Authored synthetic | 33 | 30.3% | 21.2% | 19.8% | 25.0% | 4.2% | 7.1% | 100.0% | 81.8% | 21.2% | 0.0% | 33.3% | 1 | 1 |
+
+#### Selected checkpoint fence diagnostic by language and source
+
+| Slice | Rows | Raw intent | Contract intent | Macro-F1 | Entity P | Entity R | Entity F1 | JSON valid | Schema valid | Exact match | Clarification F1 | Action accuracy | Unsafe routes | Unsupported routes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| English | 28 | 78.6% | 67.9% | 28.9% | 100.0% | 12.5% | 22.2% | 100.0% | 82.1% | 67.9% | 0.0% | 67.9% | 0 | 0 |
+| Tamil | 28 | 46.4% | 46.4% | 16.5% | 0.0% | 0.0% | 0.0% | 100.0% | 78.6% | 46.4% | 0.0% | 57.1% | 1 | 1 |
+| Synthetic Tanglish | 11 | 27.3% | 27.3% | 22.2% | 0.0% | 0.0% | 0.0% | 100.0% | 100.0% | 27.3% | 0.0% | 45.5% | 0 | 0 |
+| MASSIVE | 34 | 82.4% | 82.4% | 78.3% | — | — | — | 100.0% | 85.3% | 82.4% | — | 85.3% | 0 | 0 |
+| Authored synthetic | 33 | 30.3% | 21.2% | 19.8% | 25.0% | 4.2% | 7.1% | 100.0% | 81.8% | 21.2% | 0.0% | 33.3% | 1 | 1 |
+
+### Paired spelling and punctuation robustness
+
+Held-out synthetic rows, paired by id and language.
+Replace trailing sentence punctuation and add one ASCII casing and deletion typo outside string entity spans where possible.
+Clean and perturbed runs can have different batch groupings.
+
+#### Strict raw
+
+Each cell shows clean → perturbed and the change in percentage points.
+
+| Slice | Pairs | Raw intent | Contract intent | Schema validity | Entity F1 | Exact match | Clarification F1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 33 | 30.3% → 27.3% (-3.0) | 21.2% → 24.2% (+3.0) | 81.8% → 90.9% (+9.1) | 7.1% → 19.4% (+12.2) | 21.2% → 18.2% (-3.0) | 0.0% → 0.0% (+0.0) |
+| English | 11 | 54.5% → 54.5% (+0.0) | 27.3% → 45.5% (+18.2) | 63.6% → 90.9% (+27.3) | 22.2% → 40.0% (+17.8) | 27.3% → 27.3% (+0.0) | 0.0% → 0.0% (+0.0) |
+| Tamil | 11 | 9.1% → 9.1% (+0.0) | 9.1% → 9.1% (+0.0) | 81.8% → 100.0% (+18.2) | 0.0% → 0.0% (+0.0) | 9.1% → 9.1% (+0.0) | 0.0% → 0.0% (+0.0) |
+| Synthetic Tanglish | 11 | 27.3% → 18.2% (-9.1) | 27.3% → 18.2% (-9.1) | 100.0% → 81.8% (-18.2) | 0.0% → 0.0% (+0.0) | 27.3% → 18.2% (-9.1) | 0.0% → 0.0% (+0.0) |
+
+#### Fence diagnostic
+
+Each cell shows clean → perturbed and the change in percentage points.
+
+| Slice | Pairs | Raw intent | Contract intent | Schema validity | Entity F1 | Exact match | Clarification F1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 33 | 30.3% → 27.3% (-3.0) | 21.2% → 24.2% (+3.0) | 81.8% → 90.9% (+9.1) | 7.1% → 19.4% (+12.2) | 21.2% → 18.2% (-3.0) | 0.0% → 0.0% (+0.0) |
+| English | 11 | 54.5% → 54.5% (+0.0) | 27.3% → 45.5% (+18.2) | 63.6% → 90.9% (+27.3) | 22.2% → 40.0% (+17.8) | 27.3% → 27.3% (+0.0) | 0.0% → 0.0% (+0.0) |
+| Tamil | 11 | 9.1% → 9.1% (+0.0) | 9.1% → 9.1% (+0.0) | 81.8% → 100.0% (+18.2) | 0.0% → 0.0% (+0.0) | 9.1% → 9.1% (+0.0) | 0.0% → 0.0% (+0.0) |
+| Synthetic Tanglish | 11 | 27.3% → 18.2% (-9.1) | 27.3% → 18.2% (-9.1) | 100.0% → 81.8% (-18.2) | 0.0% → 0.0% (+0.0) | 27.3% → 18.2% (-9.1) | 0.0% → 0.0% (+0.0) |
+
 ### Failures and limitations
 
-- The prior attempt hit DefaultCPUAllocator while requesting 2,007,040 bytes during the step-46 rotary-attention forward pass. Recorded process working set had declined before the failure, and evidence does not establish a tensor leak.
-- The new run released each loss after backward and cleared gradients before checkpoints and validation. Recovery saves ran every two updates, and validation stayed on the original eight-update cadence. The 1 GiB physical-memory floor did not trigger during Qwen training.
-- External five-second measurements showed a minimum of 12.95 GiB available commit and 3.87 GiB available physical RAM. Peak sampled training process working set was 3.51 GiB.
-- Replayed losses at steps 41–45 matched the earlier log. AdamW, CPU RNG, rank, data order, loss, sequence limit, and effective batch size were preserved. The launch used the exact trainer changes later committed as 8f4d7e5.
+- The prior attempt hit DefaultCPUAllocator while requesting 2,007,040 bytes during the step-46 rotary-attention forward pass. Recorded working set had declined before the failure, and the evidence does not establish a tensor leak.
+- The resumed run released each loss after backward and cleared gradients before checkpoints and validation. Recovery saves ran every two updates, and validation stayed on the original eight-update cadence. The 1 GiB physical-memory floor did not trigger during Qwen training.
+- External five-second measurements recorded minimum available commit of 12.95 GiB, minimum available physical RAM of 3.87 GiB, and peak sampled working set of 3.51 GiB.
+- Replayed losses at steps 41–45 matched the earlier log. AdamW, CPU RNG, rank, data order, loss, sequence limit, and effective batch size were preserved. The launch used the trainer changes later committed as 8f4d7e5.
 
 ### Reproduction
 
 ```powershell
 & $Py -m vyaparslm.train --model $Model --data $Data --output "$Root/runs/qwen-train" --resume "$Root/runs/qwen-train/checkpoint-000040" --steps 64 --checkpoint-every 2 --validate-every 8 --min-available-mib 1024
+$Adapter = "$Root/runs/qwen-train/checkpoint-000056"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Data --split test --output "$Root/runs/evaluated"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Data --split test --robustness --output "$Root/runs/perturbed"
+& $Py -m vyaparslm.diagnostics --data $Data --original "$Root/runs/evaluated" --perturbed "$Root/runs/perturbed" --output "$Root/runs/diagnostics.json"
 ```
 
 ### Git milestones
 
 - `8f4d7e577dfc` Separate recovery checkpoints from validation cadence
 - `f3c56a945783` Score strict outputs and paired synthetic perturbations
+- `a62a0388e138` Record completed step 64 and validation-selected adapter
 
 <!-- /vyaparslm-continuation -->
