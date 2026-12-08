@@ -20,7 +20,7 @@ The following object is the expected result for “How much is the rice?”
 
 ## Data and evidence
 
-See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, usage of CC BY 4.0 translations, split strategy and mapping. MASSIVE primarily supplies greetings and unrelated assistant requests. Authored scenarios supply small-business actions and Tanglish. The [experiment ledger](docs/experiments.md) contains measured results and scope. The small, synthetic business test set does not establish field reliability.
+See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, usage of CC BY 4.0 translations, split strategy and mapping. MASSIVE primarily supplies greetings and unrelated assistant requests. Authored scenarios supply small-business actions and Tanglish. The [experiment ledger](docs/experiments.md) and [Windows CPU results](docs/results.md) contain measured results and scope. The small, synthetic business test set does not establish field reliability.
 
 ## Reproduce on Windows
 
@@ -34,8 +34,8 @@ $env:TMP = $env:TEMP
 $env:UV_CACHE_DIR = "$Root/cache/uv"
 $env:UV_PYTHON_INSTALL_DIR = "$Root/cache/python"
 $env:HF_HOME = "$Root/cache/huggingface"
-uv venv --python 3.13 "$Root/.venv"
-$Py = "$Root/.venv/Scripts/python.exe"
+$Py = "$Root/.venv313/Scripts/python.exe"
+if (!(Test-Path $Py)) { uv venv --python 3.13 "$Root/.venv313" }
 uv pip install --python $Py --torch-backend cpu -r requirements-windows-cpu.txt
 $env:USE_TF = '0'
 $env:PYTHONIOENCODING = 'utf-8'
