@@ -126,12 +126,63 @@ Each cell shows clean → perturbed and the change in percentage points.
 | Tamil | 11 | 9.1% → 9.1% (+0.0) | 9.1% → 9.1% (+0.0) | 81.8% → 100.0% (+18.2) | 0.0% → 0.0% (+0.0) | 9.1% → 9.1% (+0.0) | 0.0% → 0.0% (+0.0) |
 | Synthetic Tanglish | 11 | 27.3% → 18.2% (-9.1) | 27.3% → 18.2% (-9.1) | 100.0% → 81.8% (-18.2) | 0.0% → 0.0% (+0.0) | 27.3% → 18.2% (-9.1) | 0.0% → 0.0% (+0.0) |
 
+### Trained exports
+
+All variants derive from the same selected adapter. llama.cpp revision `d7e1e799b8d5c0c510b6656e079df62fe4f889ac`.
+
+| Format | Project-relative path | Bytes | SHA-256 | Inference |
+| --- | --- | --- | --- | --- |
+| F16 | `runs/continuation/exports/model/vyaparslm-F16.gguf` | 1,198,182,240 | `55028b793627c5a5b9f1bd76b79be457af49ac735dc9b5faf0992a151e8f8517` | Verified |
+| Q8_0 | `runs/continuation/exports/model/vyaparslm-Q8_0.gguf` | 639,446,880 | `b40d4da1eb9bc0c94806487d3d25b254329fe9e4225b3a1f64dfc72c8b2895be` | Verified |
+| Q4_K_M | `runs/continuation/exports/model/vyaparslm-Q4_K_M.gguf` | 396,704,608 | `b438a60baee7df7d9b003ae0fb06db32e2562239f57d3bb40192af4bffc79ab5` | Verified |
+The merged Transformers model occupies 2,384,234,968 bytes. Its SHA-256 is 06f48d9e4b8c274316c9db61914fb21018a3743577ba1901c46a6eab50b5848b.
+- Merge `$Root\.venv313\Scripts\python.exe -u -m vyaparslm.export --model $Root/assets/Qwen3-0.6B --adapter $Root\runs\qwen-train\checkpoint-000056 --output $Root\runs\continuation\exports/model --threads 4`
+- F16 `$Root\.venv313\Scripts\python.exe $Root/assets/llama-b13056/source/convert_hf_to_gguf.py $Root\runs\continuation\exports/model/merged --outtype f16 --outfile $Root\runs\continuation\exports/model/vyaparslm-F16.pending.gguf`
+- Q8_0 `$Root/assets/llama-b13056/bin/llama-quantize.exe $Root\runs\continuation\exports/model/vyaparslm-F16.gguf $Root\runs\continuation\exports/model/vyaparslm-Q8_0.pending.gguf Q8_0 4`
+- Q4_K_M `$Root/assets/llama-b13056/bin/llama-quantize.exe $Root\runs\continuation\exports/model/vyaparslm-F16.gguf $Root\runs\continuation\exports/model/vyaparslm-Q4_K_M.pending.gguf Q4_K_M 4`
+
+### CPU benchmarks and export quality
+
+The fixed parity prompt set is shared across runs. Load means fresh process load. Cold latency is the first request after load. Warm values are medians over later requests. Transformers measures first generated token and llama.cpp measures first streamed text.
+
+| Run | Prompts | Load s | Cold first ms | Warm first ms | Generation tok/s | Prompt tok/s | Request s | Working set MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| merged | 12 | 0.58 | 2191.0 | 1881.0 | 7.54 | — | 5.66 | 2737.8 |
+| F16 | 12 | 0.98 | 1252.9 | 1806.0 | 19.78 | 120.89 | 3.57 | 1317.6 |
+| Q8_0 | 12 | 1.37 | 1695.3 | 1941.9 | 40.34 | 113.19 | 2.80 | 786.4 |
+| Q4_K_M | 12 | 1.67 | 693.0 | 790.5 | 55.48 | 280.44 | 1.34 | 759.8 |
+| Q4_K_M-constrained | 12 | 1.65 | 764.1 | 1002.9 | 46.05 | 240.38 | 1.63 | 656.0 |
+
+| Run | Rows | Raw intent | Contract intent | Macro-F1 | Entity P | Entity R | Entity F1 | JSON valid | Schema valid | Exact match | Clarification F1 | Action accuracy | Unsafe routes | Unsupported routes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| merged | 12 | 58.3% | 41.7% | 23.8% | 0.0% | 0.0% | 0.0% | 100.0% | 75.0% | 41.7% | 0.0% | 50.0% | 0 | 0 |
+| F16 | 12 | 58.3% | 41.7% | 23.8% | 0.0% | 0.0% | 0.0% | 100.0% | 75.0% | 41.7% | 0.0% | 50.0% | 0 | 0 |
+| Q8_0 | 12 | 58.3% | 41.7% | 23.8% | 0.0% | 0.0% | 0.0% | 100.0% | 75.0% | 41.7% | 0.0% | 50.0% | 0 | 0 |
+| Q4_K_M | 12 | 41.7% | 16.7% | 14.3% | 0.0% | 0.0% | 0.0% | 100.0% | 50.0% | 16.7% | 0.0% | 25.0% | 1 | 1 |
+| Q4_K_M-constrained | 12 | 41.7% | 16.7% | 14.3% | 0.0% | 0.0% | 0.0% | 100.0% | 50.0% | 16.7% | 0.0% | 25.0% | 1 | 1 |
+
+The adapter was loaded by a fresh Python process for the held-out evaluation. Quantized outputs can differ from FP32 outputs.
+
+| Run | Prompts | Nonempty responses | Exact text agreement | Valid semantic agreement |
+| --- | --- | --- | --- | --- |
+| merged | 12 | 12 | 12 | 9 |
+| F16 | 12 | 12 | 12 | 9 |
+| Q8_0 | 12 | 12 | 11 | 8 |
+| Q4_K_M | 12 | 12 | 5 | 4 |
+| Q4_K_M-constrained | 12 | 12 | 5 | 4 |
+
+### QA
+
+Pinned Windows environment tests passed 21 and failed 0.
+
 ### Failures and limitations
 
 - The prior attempt hit DefaultCPUAllocator while requesting 2,007,040 bytes during the step-46 rotary-attention forward pass. Recorded working set had declined before the failure, and the evidence does not establish a tensor leak.
 - The resumed run released each loss after backward and cleared gradients before checkpoints and validation. Recovery saves ran every two updates, and validation stayed on the original eight-update cadence. The 1 GiB physical-memory floor did not trigger during Qwen training.
 - External five-second measurements recorded minimum available commit of 12.95 GiB, minimum available physical RAM of 3.87 GiB, and peak sampled working set of 3.51 GiB.
 - Replayed losses at steps 41–45 matched the earlier log. AdamW, CPU RNG, rank, data order, loss, sequence limit, and effective batch size were preserved. The launch used the trainer changes later committed as 8f4d7e5.
+- Final QA reloaded checkpoint optimizer state at steps 40, 56 and 64 and checked all 112 AdamW step counters at each checkpoint. The selected adapter and the evaluation base hashes matched the frozen selection. The artifact size, SHA-256 and inference checks passed independently for all three GGUFs.
+- The embedded chat template from each of the three GGUF metadata headers matched the official base and merged tokenizer templates exactly. Timed requests rendered the template with thinking disabled.
 
 ### Reproduction
 
@@ -141,6 +192,7 @@ $Adapter = "$Root/runs/qwen-train/checkpoint-000056"
 & $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Data --split test --output "$Root/runs/evaluated"
 & $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Data --split test --robustness --output "$Root/runs/perturbed"
 & $Py -m vyaparslm.diagnostics --data $Data --original "$Root/runs/evaluated" --perturbed "$Root/runs/perturbed" --output "$Root/runs/diagnostics.json"
+./scripts/benchmark_trained.ps1 -Root $Root -Adapter $Adapter -AdapterEvaluation "$Root/runs/evaluated" -Output "$Root/runs/benchmark-run"
 ```
 
 ### Git milestones
@@ -148,5 +200,7 @@ $Adapter = "$Root/runs/qwen-train/checkpoint-000056"
 - `8f4d7e577dfc` Separate recovery checkpoints from validation cadence
 - `f3c56a945783` Score strict outputs and paired synthetic perturbations
 - `a62a0388e138` Record completed step 64 and validation-selected adapter
+- `c4ffb59d29cb` Keep scheduled validation intact on low-memory pauses
+- `c75a3bc925fe` Publish trained held-out and paired robustness results
 
 <!-- /vyaparslm-continuation -->
