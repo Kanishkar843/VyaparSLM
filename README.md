@@ -22,6 +22,37 @@ The following object is the expected result for “How much is the rice?”
 
 See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, usage of CC BY 4.0 translations, split strategy and mapping. MASSIVE primarily supplies greetings and unrelated assistant requests. Authored scenarios supply small-business actions and Tanglish. The [experiment ledger](docs/experiments.md) and [Windows CPU results](docs/results.md) contain measured results and scope. The small, synthetic business test set does not establish field reliability.
 
+## Measured results
+
+Fine-tuning completed all 64 optimizer steps on the Windows CPU. The full-state resume from step 40 took **331.8 seconds**. Checkpoint **56** had the lowest validation loss (**0.1441**) and was selected before running the held-out test. All **21 tests** passed.
+
+### Held-out evaluation
+
+The selected adapter returned valid JSON for **67/67** requests and schema-valid proposals for **56/67 (83.6%)**. Intent accuracy counts a correct label in a decoded object. Contract intent accuracy also requires a schema-valid proposal.
+
+| Test slice | Rows | Intent accuracy | Contract intent accuracy |
+| --- | ---: | ---: | ---: |
+| Overall | 67 | 56.7% | 52.2% |
+| English | 28 | 78.6% | 67.9% |
+| Tamil | 28 | 46.4% | 46.4% |
+| Synthetic Tanglish | 11 | 27.3% | 27.3% |
+
+The classical intent baseline reached **70.1%** on the same test set. Qwen zero-shot produced **0/67** schema-valid replies under strict raw scoring and **46/67** after removing one outer Markdown JSON fence. The fine-tuned adapter needed no fence removal. Its contract macro-F1 was **0.246**, entity F1 was **0.071**, and semantic exact match was **52.2%**. Clarification F1 was **0.000**, and the test recorded one unsafe-route error and one unsupported-route error.
+
+On 33 paired synthetic prompts, spelling and punctuation changes reduced intent accuracy by **3.0 percentage points** and increased schema validity by **9.1 points**. The clean and perturbed runs used different batch groupings.
+
+### CPU export benchmarks
+
+The merged model and all three GGUFs passed inference checks on the same 12 prompts using four CPU threads. Timings are warm medians.
+
+| GGUF | File size | Generation | Request latency | Schema-valid replies |
+| --- | ---: | ---: | ---: | ---: |
+| F16 | 1,198 MB | 19.78 tok/s | 3.57 s | 9/12 |
+| Q8_0 | 639 MB | 40.34 tok/s | 2.80 s | 9/12 |
+| Q4_K_M | 397 MB | 55.48 tok/s | 1.34 s | 6/12 |
+
+See the [full experiment results](docs/results.md#resumed-training-and-trained-model-measurements) for artifact hashes, cold and warm first-response latency, and parity checks. The [machine-readable results](artifacts/windows_cpu_summary.json) include the evaluation and benchmark aggregates.
+
 ## Reproduce on Windows
 
 Run from the repo root. This example keeps downloads, temporary files, the environment and model artifacts under a separate project directory. Python 3.13 and uv are needed. A pinned list for the measured Windows environment is included.
