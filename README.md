@@ -58,6 +58,8 @@ $Adapter = "$Root/runs/train/$Selected"
 
 To extend a training run, pass `--resume` with the last complete checkpoint, use the original output folder and set `--steps` beyond the checkpoint's step. Each checkpoint stores the adapter, optimizer state, RNG and manifest hash. Selection uses lowest mean completion validation loss, with test evaluation reserved for the zero-shot baseline and the selected adapted model. The PEFT adapter uses rank 4 on Qwen3 query and value projections. The CPU trainer computes the loss only on assistant response positions and uses one unpadded example per microbatch.
 
+If the final weight download repeatedly resets, run `& $Py scripts/fetch_weights.py --root $Root --workers 48`. The range downloader preserves progress between attempts and checks the complete file against the pinned Hugging Face SHA-256.
+
 CPU evaluation times the first 12 requests individually and batches the remaining prompts in groups of four. Use `--batch-size 1` to time every request individually. Single-request timings exclude batch results.
 
 ## Local export

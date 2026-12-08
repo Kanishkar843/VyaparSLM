@@ -10,6 +10,11 @@ Measured runtime used Python 3.13.2, PyTorch 2.9.1+cpu, Transformers 4.55.2 and 
 The Qwen baseline started with 6.44 GiB available RAM. Base revision was `c1899de289a04d12100db370d81485cdf75e47ca` and model SHA-256 was `f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`.
 Prepared data manifest SHA-256 was `2f4b1603511c94d4ee9f5cb89a3a11a5a6eacc225c89f8412ef9becf21150043`. Evaluation used greedy decoding, Qwen non-thinking prompts, 4 threads and up to 112 generated tokens. Batch size was 4. The first 12 requests were timed individually. The clean pinned environment separately passed dependency checks and all 18 tests.
 
+## LoRA
+
+The smoke run completed 2 updates in 64.7 s on a 16-row pool. It used 573,440 trainable parameters and validated on 6 rows.
+The smoke adapter reloaded in a fresh process and generated responses for 4 validation prompts.
+
 ## Test metrics
 
 Raw intent credits a known intent in a decoded object. Contract accuracy and F1 require full schema validation. Entity metrics use exact key/value pairs. A dash marks an undefined value. The grammar comparison uses a matched subset.
@@ -44,5 +49,7 @@ Warm values are medians after removing the first request. Transformers measures 
 ## Error analysis
 
 - **Qwen zero-shot** — Rejected output categories leading Markdown fence (67). Largest remaining intent confusions none.
+
+All 67 baseline responses used a Markdown JSON fence. The most common exact response appeared 41 times and echoed the prompt example. In a separate diagnostic, removing the single outer fence produced 68.7% schema-valid JSON and 6.0% raw intent accuracy. The primary measurements use the direct model output.
 
 See [reproduction commands](../README.md) and the [machine-readable measurements](../artifacts/windows_cpu_summary.json). Individual raw predictions and model binaries stay local.
