@@ -1,0 +1,104 @@
+{
+  "cross_split_fingerprints": [],
+  "filtered_candidate_families": 1216,
+  "max_source_families_per_split_intent": 16,
+  "seed": 843,
+  "splits": {
+    "test": {
+      "by_entity": {
+        "destination": 3,
+        "order_id": 6,
+        "product": 9,
+        "quantity": 6
+      },
+      "by_intent": {
+        "availability_enquiry": 3,
+        "cancel_order": 3,
+        "create_order": 6,
+        "delivery_enquiry": 3,
+        "greeting": 5,
+        "order_status": 3,
+        "out_of_domain": 35,
+        "price_enquiry": 3,
+        "thanks": 3,
+        "unsupported_action": 3
+      },
+      "by_language": {
+        "en": 28,
+        "ta": 28,
+        "tanglish": 11
+      },
+      "by_source": {
+        "massive": 34,
+        "synthetic": 33
+      },
+      "families": 28,
+      "rows": 67,
+      "sha256": "847d79d225e5cceadd2aa71f35eb3b845ff504c729c1d8534617c1ce5bf3d926"
+    },
+    "train": {
+      "by_entity": {
+        "destination": 3,
+        "order_id": 6,
+        "product": 15,
+        "quantity": 6
+      },
+      "by_intent": {
+        "availability_enquiry": 6,
+        "cancel_order": 6,
+        "create_order": 9,
+        "delivery_enquiry": 6,
+        "greeting": 38,
+        "order_status": 6,
+        "out_of_domain": 38,
+        "price_enquiry": 6,
+        "thanks": 6,
+        "unsupported_action": 6
+      },
+      "by_language": {
+        "en": 53,
+        "ta": 53,
+        "tanglish": 21
+      },
+      "by_source": {
+        "massive": 64,
+        "synthetic": 63
+      },
+      "families": 53,
+      "rows": 127,
+      "sha256": "b95d64ca3f54a8d61d77398f1579ccf1fe807a2cd54dd0ad123ecbff9f7a1f3d"
+    },
+    "validation": {
+      "by_entity": {
+        "destination": 3,
+        "order_id": 6,
+        "product": 9,
+        "quantity": 3
+      },
+      "by_intent": {
+        "availability_enquiry": 3,
+        "cancel_order": 3,
+        "create_order": 3,
+        "delivery_enquiry": 3,
+        "greeting": 7,
+        "order_status": 3,
+        "out_of_domain": 35,
+        "price_enquiry": 3,
+        "thanks": 3,
+        "unsupported_action": 3
+      },
+      "by_language": {
+        "en": 28,
+        "ta": 28,
+        "tanglish": 10
+      },
+      "by_source": {
+        "massive": 36,
+        "synthetic": 30
+      },
+      "families": 28,
+      "rows": 66,
+      "sha256": "aa0d65fababbe7c34627938dfdc34aa9ae9057a2534cd02dfa81ea9d3f0ca6a4"
+    }
+  }
+}
