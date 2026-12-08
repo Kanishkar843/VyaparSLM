@@ -56,7 +56,7 @@ $Adapter = "$Root/runs/train/$Selected"
 & $Py -m vyaparslm.model --model $Model --adapter $Adapter --message 'Can you deliver to Chennai?'
 ```
 
-To extend a training run, pass `--resume` with the last complete checkpoint, use the original output folder and set `--steps` beyond the checkpoint's step. Each checkpoint stores the adapter, optimizer state, RNG and manifest hash. Selection uses lowest mean completion validation loss, with test evaluation reserved for the zero-shot baseline and the selected adapted model. The PEFT adapter uses rank 4 on Qwen3 query and value projections. The CPU trainer computes the loss only on assistant response positions and uses one unpadded example per microbatch.
+To extend a training run, pass `--resume` with the last complete checkpoint, use the original output folder and set `--steps` beyond the checkpoint's step. Each checkpoint stores the adapter, optimizer state, RNG and manifest hash. To resume the saved step-40 run, set `--steps 64 --checkpoint-every 2 --validate-every 8 --min-available-mib 1024`. Recovery saves are independent of validation. The memory floor stops at a recoverable boundary. Selection uses lowest mean completion validation loss, with test evaluation reserved for the zero-shot baseline and the selected adapted model. The PEFT adapter uses rank 4 on Qwen3 query and value projections. The CPU trainer computes the loss only on assistant response positions and uses one unpadded example per microbatch.
 
 If the final weight download repeatedly resets, run `& $Py scripts/fetch_weights.py --root $Root --workers 48`. The range downloader preserves progress between attempts and checks the complete file against the pinned Hugging Face SHA-256.
 

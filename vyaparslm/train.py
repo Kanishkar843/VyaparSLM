@@ -133,6 +133,9 @@ def train(args, config):
         "validation_samples": len(validation), "trainable_parameters": sum(param.numel() for param in weights),
         "target_modules": ["q_proj", "v_proj"], "best": None, "history": [],
     }
+    validate_every = args.validate_every or config.checkpoint_every
+    report["validation_every"] = validate_every
+    report["minimum_available_bytes"] = args.min_available_mib * 1024**2
     step = 0
     if args.resume:
         prior = json.loads((args.resume / "training.json").read_text(encoding="utf-8"))
@@ -152,9 +155,15 @@ def train(args, config):
     if any(args.output.glob("checkpoint-*")) and not args.resume:
         raise ValueError("use an empty output folder or resume its checkpoint")
     start_step = step
+    report["resumed_from_step"] = start_step if args.resume else None
+    report["resume_type"] = "full_state" if args.resume else None
     schedule = {}
+    process = psutil.Process()
+    minimum = report["minimum_available_bytes"]
     model.train()
     while step < config.steps:
+        if minimum and psutil.virtual_memory().available < minimum:
+            raise SystemExit(f"Available RAM is below {args.min_available_mib} MiB; last checkpoint remains resumable")
         optimizer.zero_grad(set_to_none=True)
         batch_loss = 0.0
         for index in range(config.accumulation):
@@ -164,13 +173,17 @@ def train(args, config):
                 raise ValueError("nonfinite training loss")
             loss.backward()
             batch_loss += loss.item()
+            del loss
         torch.nn.utils.clip_grad_norm_(weights, 1.0, error_if_nonfinite=True)
         optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
         step += 1
         entry = {"step": step, "train_loss": batch_loss, "run_seconds": perf_counter() - start,
-                 "working_set_bytes": psutil.Process().memory_info().rss}
+                 "working_set_bytes": process.memory_info().rss,
+                 "available_ram_bytes": psutil.virtual_memory().available}
         report["history"].append(entry)
-        if step % config.checkpoint_every == 0 or step == config.steps:
+        pressure = minimum and entry["available_ram_bytes"] < minimum
+        if (step % validate_every == 0 or step == config.steps) and not pressure:
             model.eval()
             with torch.inference_mode():
                 val_loss = sum(loss_for(model, row).item() for row in validation) / len(validation)
@@ -178,9 +191,13 @@ def train(args, config):
             entry["validation_loss"] = val_loss
             if report["best"] is None or val_loss < report["best"]["validation_loss"]:
                 report["best"] = {"step": step, "validation_loss": val_loss, "adapter": f"checkpoint-{step:06d}"}
-            save_checkpoint(args.output, step, model, optimizer, report)
+        if pressure or step % config.checkpoint_every == 0 or "validation_loss" in entry:
+            checkpoint = save_checkpoint(args.output, step, model, optimizer, report)
+            entry["checkpoint"] = checkpoint.name
             write_summary(args.output / "training.json", report)
         print(json.dumps(entry), flush=True)
+        if pressure:
+            raise SystemExit(f"Paused for low available RAM after saving global step {step}")
     report["run_seconds"] = perf_counter() - start
     report["run_steps"] = step - start_step
     write_summary(args.output / "training.json", report)
@@ -192,9 +209,13 @@ def main():
     for name in ("model", "data", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--validate-every", type=int, help="validation cadence independent of recovery saves")
+    parser.add_argument("--min-available-mib", type=int, default=0, help="pause safely below this free physical RAM")
     for name in ("steps", "train-rows", "validation-rows", "checkpoint-every", "threads"):
         parser.add_argument(f"--{name}", type=int)
     args = parser.parse_args()
+    if (args.validate_every is not None and args.validate_every < 1) or args.min_available_mib < 0:
+        parser.error("validation cadence must be positive and memory floor must be nonnegative")
     overrides = {key: getattr(args, key) for key in
                  ("steps", "train_rows", "validation_rows", "checkpoint_every", "threads")
                  if getattr(args, key) is not None}
