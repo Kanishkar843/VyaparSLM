@@ -54,7 +54,7 @@ def configure(threads):
 
 
 def load(model_path, adapter=None, dtype="float32"):
-    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(
         model_path, local_files_only=True, torch_dtype=getattr(torch, dtype),
         low_cpu_mem_usage=True, attn_implementation="sdpa",
@@ -81,21 +81,36 @@ class TokenClock:
         pass
 
 
-@torch.inference_mode()
-def generate(tokenizer, model, text, max_new_tokens):
-    start = perf_counter()
-    ids = encode_prompt(tokenizer, text)
-    inputs = torch.tensor([ids], dtype=torch.long)
+def greedy_config(model):
     settings = copy.deepcopy(model.generation_config)
     settings.do_sample = False
     settings.temperature = None
     settings.top_p = None
     settings.top_k = None
     settings.use_cache = True
+    return settings
+
+
+@torch.inference_mode()
+def generate_batch(tokenizer, model, texts, max_new_tokens):
+    prompts = [prompt_text(tokenizer, text) for text in texts]
+    inputs = tokenizer(prompts, padding=True, add_special_tokens=False, return_tensors="pt")
+    output = model.generate(
+        **inputs, generation_config=greedy_config(model),
+        max_new_tokens=max_new_tokens, do_sample=False, use_model_defaults=False,
+    )[:, inputs["input_ids"].shape[1]:]
+    return [text.strip() for text in tokenizer.batch_decode(output, skip_special_tokens=True)]
+
+
+@torch.inference_mode()
+def generate(tokenizer, model, text, max_new_tokens):
+    start = perf_counter()
+    ids = encode_prompt(tokenizer, text)
+    inputs = torch.tensor([ids], dtype=torch.long)
     clock = TokenClock()
     output = model.generate(
-        inputs, attention_mask=torch.ones_like(inputs), generation_config=settings,
-        max_new_tokens=max_new_tokens, streamer=clock,
+        inputs, attention_mask=torch.ones_like(inputs), generation_config=greedy_config(model),
+        max_new_tokens=max_new_tokens, streamer=clock, do_sample=False, use_model_defaults=False,
     )[0, len(ids):]
     end = perf_counter()
     timings_row = {
@@ -152,21 +167,35 @@ def run(args):
         raise ValueError("selected split has no rows")
     args.output.mkdir(parents=True, exist_ok=True)
     outputs, times = [], []
+    timed_rows = len(rows) if args.batch_size == 1 else min(args.timed_rows, len(rows))
+    evaluation_start = perf_counter()
     with (args.output / "predictions.jsonl").open("w", encoding="utf-8") as predictions:
-        for row in rows:
+        for i in range(timed_rows):
+            row = rows[i]
             raw, measured = generate(tokenizer, model, row["text"], args.max_new_tokens)
             outputs.append(raw)
             times.append(measured)
             predictions.write(canonical({"id": row["id"], "language": row["language"],
-                                        "raw": raw, "performance": measured}) + "\n")
+                                         "raw": raw, "performance": measured}) + "\n")
             predictions.flush()
+        for i in range(timed_rows, len(rows), args.batch_size):
+            batch = rows[i:i + args.batch_size]
+            batch_text = [row["text"] for row in batch]
+            predictions_batch = generate_batch(tokenizer, model, batch_text, args.max_new_tokens)
+            outputs.extend(predictions_batch)
+            for row, raw in zip(batch, predictions_batch, strict=True):
+                predictions.write(canonical({"id": row["id"], "language": row["language"],
+                                             "raw": raw, "performance": None}) + "\n")
+            predictions.flush()
+    evaluation_seconds = perf_counter() - evaluation_start
     summary = {
         "evaluation": args.split, "synthetic_robustness": args.robustness, "limit": args.limit, "seed": SEED,
         "model": model_identity(args.model), "adapter": args.adapter.name if args.adapter else None,
         "data_manifest_sha256": sha(args.data / "manifest.json"), "environment": before,
         "generation": {"max_new_tokens": args.max_new_tokens, "sampling": False, "thinking": False,
-                       "threads": args.threads, "dtype": args.dtype},
-        "load_seconds": load_seconds, "first_request": times[0],
+                       "threads": args.threads, "dtype": args.dtype, "evaluation_batch_size": args.batch_size},
+        "load_seconds": load_seconds, "evaluation_seconds": evaluation_seconds,
+        "timed_single_requests": len(times), "first_request": times[0],
         "warm": {key: timings([item[key] for item in times[1:] if item[key] is not None])
                  for key in times[0]},
         "slices": sliced(rows, outputs, structured),
@@ -183,6 +212,8 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--dtype", choices=("float32", "bfloat16"), default="float32")
     parser.add_argument("--max-new-tokens", type=int, default=112)
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--timed-rows", type=int, default=12)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--message")
     mode.add_argument("--data", type=Path)
@@ -193,7 +224,8 @@ def main():
     args = parser.parse_args()
     if args.data and not args.output:
         parser.error("--data requires --output")
-    if min(args.threads, args.max_new_tokens, args.limit if args.limit is not None else 1) < 1:
+    if min(args.threads, args.max_new_tokens, args.batch_size, args.timed_rows,
+           args.limit if args.limit is not None else 1) < 1:
         parser.error("thread, sample and token counts must be positive")
     configure(args.threads)
     run(args)

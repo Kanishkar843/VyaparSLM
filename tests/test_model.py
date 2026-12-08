@@ -72,3 +72,28 @@ def test_token_clock_counts_only_generated_tokens():
     clock.put([3])
     clock.end()
     assert len(clock.times) == 2 and clock.times[1] >= clock.times[0]
+
+
+def test_generation_refuses_sampling_defaults():
+    from types import SimpleNamespace
+
+    from vyaparslm.model import generate
+
+    class Tokenizer(TestTokenizer):
+        def decode(self, output, skip_special_tokens):
+            assert output.tolist() == [3]
+            return " a "
+
+    class Model:
+        generation_config = SimpleNamespace(do_sample=True, temperature=0.6, top_k=20, top_p=0.95)
+
+        def generate(self, inputs, **kwargs):
+            assert kwargs["do_sample"] is False and kwargs["use_model_defaults"] is False
+            assert kwargs["generation_config"].do_sample is False
+            kwargs["streamer"].put(inputs)
+            kwargs["streamer"].put([3])
+            return torch.tensor([[1, 2, 3]])
+
+    result, measurements = generate(Tokenizer(), Model(), "tea", 3)
+    assert result == "a" and measurements["generated_tokens"] == 1
+    assert Model.generation_config.do_sample is True
