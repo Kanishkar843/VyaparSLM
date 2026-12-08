@@ -25,3 +25,14 @@ def test_output_slices_and_limit():
     result = sliced(rows, [canonical(row["target"]) for row in rows], structured)
     assert result["language/ta"]["n"] == 2
     assert result["source_language/synthetic/en"]["schema_validity"] == 1
+
+
+def test_scores_raw_intent_and_invalid_enums_separately():
+    gold = build_target("greeting", "en", {})
+    rows = [{"target": gold}, {"target": gold}]
+    bad_language = {**gold, "language": "fr"}
+    bad_action = {**gold, "action": {"name": ["bogus"], "requires_confirmation": True}}
+    result = structured(rows, [canonical(bad_language), canonical(bad_action)])
+    assert result["invalid_enum_rate"] == 1
+    assert result["raw_intent_accuracy"] == 1
+    assert result["schema_validity"] == 0

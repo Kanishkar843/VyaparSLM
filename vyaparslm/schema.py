@@ -63,6 +63,8 @@ class Proposal(StrictModel):
 
     @model_validator(mode="after")
     def enforce_routing(self):
+        if self.entities.model_fields_set - set(REQUIRED.get(self.intent, ())):
+            raise ValueError("unexpected entity field for intent")
         expected = build_target(self.intent, self.language, self.entities.model_dump(exclude_none=True))
         if self.model_dump(mode="json", exclude_none=True) != {
             key: value for key, value in expected.items() if value is not None
@@ -101,12 +103,18 @@ def _no_constant(value):
     raise ValueError(f"invalid JSON number {value}")
 
 
+def decode(raw):
+    return json.loads(raw, object_pairs_hook=_object, parse_constant=_no_constant)
+
+
 def parse(raw):
     """Return (valid JSON, validated output or None)."""
     try:
-        decoded = json.loads(raw, object_pairs_hook=_object, parse_constant=_no_constant)
+        decoded = decode(raw)
     except (ValueError, RecursionError):
         return False, None
+    if not isinstance(decoded, dict):
+        return True, None
     try:
         proposal = Proposal.model_validate_json(canonical(decoded))
     except (ValueError, RecursionError):

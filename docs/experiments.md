@@ -20,3 +20,7 @@ The compressed model was 188,686 bytes. On the local Core 7 150U, fit took 39 ms
 ## Pipeline integration
 
 An explicitly random one-layer Qwen3 fixture with the official tokenizer exercised offline generation, completion-only LoRA training, writing a checkpoint, resuming its optimizer state, and reloading the adapter from a separate process. This test checks interfaces and files. The 0.6B weights and task metrics are tracked separately. Tokenization of all 260 prepared rows reached at most 325 combined tokens under the 384-token default.
+
+The same fixture was merged and exported through llama.cpp build 13056, commit `d7e1e799b8d5c0c510b6656e079df62fe4f889ac`. The Windows CPU server loaded F16, Q8_0 and Q4_K_M. Each unconstrained variant served three requests. A separate Q4_K_M run exercised the JSON grammar and streamed timing fields. The fixture still produced zero valid proposals. That is expected from random weights, and its timings and artifact sizes do not describe Qwen3-0.6B.
+
+Structured reports count invalid proposals as failures for the contract metrics. They also report raw intent accuracy and macro-F1 from decoded objects with a known intent label, to show how often formatting or consistency failures mask an otherwise correct classification. Invalid enum rate uses all evaluated rows as its denominator.

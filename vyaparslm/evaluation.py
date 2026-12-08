@@ -2,10 +2,11 @@
 
 import statistics
 from collections import Counter, defaultdict
+from typing import get_args
 
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
 
-from .schema import Intent, SIDE_EFFECTS, parse
+from .schema import Field, Intent, Language, REQUIRED, SIDE_EFFECTS, decode, parse
 
 
 def stratified(rows, limit, seed):
@@ -62,13 +63,31 @@ def _f1(tp, fp, fn):
     return _ratio(2 * tp, 2 * tp + fp + fn)
 
 
+def _raw_fields(raw):
+    value = decode(raw)
+    if not isinstance(value, dict):
+        return "<invalid>", False
+    valid_intent = value.get("intent") in tuple(Intent)
+    invalid_enum = ("intent" in value and not valid_intent) or (
+        "language" in value and value["language"] not in get_args(Language)
+    )
+    action = value.get("action")
+    invalid_enum |= isinstance(action, dict) and "name" in action and action["name"] not in tuple(REQUIRED)
+    missing = value.get("missing")
+    invalid_enum |= isinstance(missing, list) and any(field not in get_args(Field) for field in missing)
+    return (value["intent"] if valid_intent else "<invalid>"), bool(invalid_enum)
+
+
 def structured(rows, raw_outputs):
     gold = [row["target"] for row in rows]
     parsed = [parse(raw) for raw in raw_outputs]
     predicted = [result for _, result in parsed]
     counts = Counter()
-    intent_predictions = []
-    for actual, guess, (valid_json, _) in zip(gold, predicted, parsed):
+    intent_predictions, raw_intents = [], []
+    for actual, guess, (valid_json, _), raw in zip(gold, predicted, parsed, raw_outputs):
+        raw_intent, invalid_enum = _raw_fields(raw) if valid_json else ("<invalid>", False)
+        raw_intents.append(raw_intent)
+        counts["invalid_enum"] += invalid_enum
         counts["json"] += valid_json
         counts["schema"] += guess is not None
         intent_predictions.append(guess["intent"] if guess else "<invalid>")
@@ -104,6 +123,11 @@ def structured(rows, raw_outputs):
     n = len(rows)
     return {
         **classification([target["intent"] for target in gold], intent_predictions),
+        "raw_intent_accuracy": sum(target["intent"] == guess for target, guess in zip(gold, raw_intents)) / n,
+        "raw_intent_macro_f1": f1_score([target["intent"] for target in gold], raw_intents,
+                                      labels=sorted({target["intent"] for target in gold}),
+                                      average="macro", zero_division=0),
+        "invalid_enum_rate": counts["invalid_enum"] / n,
         "json_validity": counts["json"] / n,
         "schema_validity": counts["schema"] / n,
         "exact_semantic_match": counts["exact"] / n,
