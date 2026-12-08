@@ -12,7 +12,7 @@ A proposal contains the version `v`, one allowed `intent`, a `language`, extract
 | `delivery_enquiry` | `destination` |
 | `greeting`, `thanks`, `out_of_domain`, `unsupported_action` | No proposal |
 
-Given a message such as “How much is the rice?”, the expected object is:
+The following object is the expected result for “How much is the rice?”
 
 ```json
 {"v":"1","intent":"price_enquiry","language":"en","entities":{"product":"rice"},"action":{"name":"price_enquiry","requires_confirmation":false},"missing":[]}
@@ -73,4 +73,4 @@ foreach ($type in 'F16', 'Q8_0', 'Q4_K_M') {
 }
 ```
 
-Add `--constrained` to run a separate JSON grammar experiment. ASR, customer data collection, business integrations, and financial transactions are outside the project. Logs can contain raw generated output and should stay local when evaluating private messages.
+Add `--constrained` to run a separate JSON grammar experiment. Pass `--robustness` to the Transformers evaluation command to test the authored rows with punctuation, casing and an injected typo outside annotated entity strings. ASR, customer data collection, business integrations, and financial transactions are outside the project. Logs can contain raw generated output and should stay local when evaluating private messages.

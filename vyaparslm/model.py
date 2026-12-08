@@ -13,7 +13,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from .data import SEED, read_split, sha
-from .evaluation import sliced, stratified, structured, timings
+from .evaluation import noisy_synthetic, sliced, stratified, structured, timings
 from .schema import canonical, parse
 
 REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
@@ -146,7 +146,10 @@ def run(args):
                           "performance": metrics}, indent=2, ensure_ascii=False))
         return
 
-    rows = stratified(read_split(args.data, args.split), args.limit, SEED)
+    inputs = read_split(args.data, args.split)
+    rows = stratified(noisy_synthetic(inputs) if args.robustness else inputs, args.limit, SEED)
+    if not rows:
+        raise ValueError("selected split has no rows")
     args.output.mkdir(parents=True, exist_ok=True)
     outputs, times = [], []
     with (args.output / "predictions.jsonl").open("w", encoding="utf-8") as predictions:
@@ -154,10 +157,11 @@ def run(args):
             raw, measured = generate(tokenizer, model, row["text"], args.max_new_tokens)
             outputs.append(raw)
             times.append(measured)
-            predictions.write(canonical({"id": row["id"], "raw": raw, "performance": measured}) + "\n")
+            predictions.write(canonical({"id": row["id"], "language": row["language"],
+                                        "raw": raw, "performance": measured}) + "\n")
             predictions.flush()
     summary = {
-        "evaluation": args.split, "limit": args.limit, "seed": SEED,
+        "evaluation": args.split, "synthetic_robustness": args.robustness, "limit": args.limit, "seed": SEED,
         "model": model_identity(args.model), "adapter": args.adapter.name if args.adapter else None,
         "data_manifest_sha256": sha(args.data / "manifest.json"), "environment": before,
         "generation": {"max_new_tokens": args.max_new_tokens, "sampling": False, "thinking": False,
@@ -185,6 +189,7 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--split", choices=("validation", "test"), default="test")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--robustness", action="store_true", help="evaluate perturbed synthetic rows only")
     args = parser.parse_args()
     if args.data and not args.output:
         parser.error("--data requires --output")

@@ -115,7 +115,8 @@ def run(args):
                 measured["working_set_bytes"] = process.memory_info().rss
                 values.append(raw)
                 durations.append(measured)
-                predictions.write(canonical({"id": row["id"], "raw": raw, "performance": measured}) + "\n")
+                predictions.write(canonical({"id": row["id"], "language": row["language"],
+                                            "raw": raw, "performance": measured}) + "\n")
                 predictions.flush()
     summary = {
         "llama_cpp_version": version, "model_bytes": args.gguf.stat().st_size,

@@ -1,5 +1,7 @@
 """Metrics and deterministic evaluation slices for routing proposals."""
 
+import hashlib
+import re
 import statistics
 from collections import Counter, defaultdict
 from typing import get_args
@@ -10,10 +12,9 @@ from .schema import Field, Intent, Language, REQUIRED, SIDE_EFFECTS, decode, par
 
 
 def stratified(rows, limit, seed):
-    import hashlib
-
     def order(row):
-        return hashlib.sha256(f"{seed}/{row['id']}".encode()).digest()
+        key = f"{seed}/{row['source_type']}/{row['language']}/{row['id']}"
+        return hashlib.sha256(key.encode()).digest()
 
     strata = defaultdict(list)
     for row in sorted(rows, key=order, reverse=True):
@@ -26,6 +27,24 @@ def stratified(rows, limit, seed):
         if next_group:
             queue.append(next_group)
     return chosen
+
+
+def noisy_synthetic(rows):
+    """Add punctuation and one ASCII typo outside gold entity spans."""
+    noisy = []
+    for row in rows:
+        if row["source_type"] != "synthetic":
+            continue
+        text = row["text"]
+        protected = [value.casefold() for value in row["target"]["entities"].values() if isinstance(value, str)]
+        for token in re.finditer(r"\b[A-Za-z]{5,}\b", text):
+            word = token.group()
+            if all(word.casefold() not in value for value in protected):
+                mid = len(word) // 2
+                text = text[:token.start()] + word[:mid].upper() + word[mid + 1:] + text[token.end():]
+                break
+        noisy.append({**row, "text": text.rstrip("?.!") + " !!!"})
+    return noisy
 
 
 def classification(expected, predicted):
