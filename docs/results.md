@@ -53,3 +53,33 @@ Warm values are medians after removing the first request. Transformers measures 
 All 67 baseline responses used a Markdown JSON fence. The most common exact response appeared 41 times and echoed the prompt example. In a separate diagnostic, removing the single outer fence produced 68.7% schema-valid JSON and 6.0% raw intent accuracy. The primary measurements use the direct model output.
 
 See [reproduction commands](../README.md) and the [machine-readable measurements](../artifacts/windows_cpu_summary.json). Individual raw predictions and model binaries stay local.
+
+<!-- vyaparslm-continuation -->
+
+## Resumed training and trained-model measurements
+
+The starting checkpoint and the 127/66/67 frozen train, validation and test rows passed SHA-256 verification. The run reached global step 64 of 64. The recorded resume mode is full_state.
+The continuation ran on Windows-11-10.0.26300-SP0 with Python 3.13.2, PyTorch 2.9.1+cpu, Transformers 4.55.2 and PEFT 0.17.1. The run started with 7.34 GiB of available RAM.
+Recorded runtime for the latest attempt was 331.8 s and peak sampled process working set over continuation rows was 3.09 GiB. Rank 4 and accumulation 2 used the original training config.
+Recovery checkpoints were saved every 2 updates, validation ran every 8 updates plus the final update, and the available RAM floor was 1024 MiB.
+Validation selected `runs/qwen-train/checkpoint-000056` at global step 56 with mean completion loss 0.144121. The held-out scores use the frozen checkpoint.
+
+### Failures and limitations
+
+- The prior attempt hit DefaultCPUAllocator while requesting 2,007,040 bytes during the step-46 rotary-attention forward pass. Recorded process working set had declined before the failure, and evidence does not establish a tensor leak.
+- The new run released each loss after backward and cleared gradients before checkpoints and validation. Recovery saves ran every two updates, and validation stayed on the original eight-update cadence. The 1 GiB physical-memory floor did not trigger during Qwen training.
+- External five-second measurements showed a minimum of 12.95 GiB available commit and 3.87 GiB available physical RAM. Peak sampled training process working set was 3.51 GiB.
+- Replayed losses at steps 41–45 matched the earlier log. AdamW, CPU RNG, rank, data order, loss, sequence limit, and effective batch size were preserved. The launch used the exact trainer changes later committed as 8f4d7e5.
+
+### Reproduction
+
+```powershell
+& $Py -m vyaparslm.train --model $Model --data $Data --output "$Root/runs/qwen-train" --resume "$Root/runs/qwen-train/checkpoint-000040" --steps 64 --checkpoint-every 2 --validate-every 8 --min-available-mib 1024
+```
+
+### Git milestones
+
+- `8f4d7e577dfc` Separate recovery checkpoints from validation cadence
+- `f3c56a945783` Score strict outputs and paired synthetic perturbations
+
+<!-- /vyaparslm-continuation -->
