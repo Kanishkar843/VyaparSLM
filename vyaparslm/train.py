@@ -183,7 +183,12 @@ def train(args, config):
                  "available_ram_bytes": psutil.virtual_memory().available}
         report["history"].append(entry)
         pressure = minimum and entry["available_ram_bytes"] < minimum
-        if (step % validate_every == 0 or step == config.steps) and not pressure:
+        validation_due = step % validate_every == 0 or step == config.steps
+        if pressure and validation_due:
+            raise SystemExit(
+                f"Low RAM before validation at global step {step}; resume from the last verified checkpoint"
+            )
+        if validation_due:
             model.eval()
             with torch.inference_mode():
                 val_loss = sum(loss_for(model, row).item() for row in validation) / len(validation)
