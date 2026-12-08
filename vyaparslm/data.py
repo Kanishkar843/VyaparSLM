@@ -19,7 +19,7 @@ SEED = 843
 SLOTS = re.compile(r"\[([^\[\]:]+?)\s*:\s*([^\[\]]+)\]")
 INDICATORS = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|(?<!\w)\+?\d[\d .()-]{7,}\d(?!\w)", re.I)
 UNRELATED = {"play", "weather", "music", "audio", "news", "iot", "alarm"}
-SUPPLEMENT = Path(__file__).resolve().parents[1] / "corpus" / "business.json"
+SUPPLEMENT = Path(__file__).with_name("business.json")
 
 
 def normalized(text):
@@ -79,7 +79,9 @@ def conflicts(rows):
 
 
 def audit(folder, rows):
-    files = sorted(p for p in folder.iterdir() if p.is_file() and not p.name.endswith((".part", ".download")))
+    files = sorted(folder.glob("*.parquet"))
+    files.extend(p for name in ("CITATION.cff", "LICENSE", "README.md", "massive.py")
+                 if (p := folder / name).is_file())
     locale_split = Counter(f"{r['language']}/{r['split']}" for r in rows)
     fields = Counter(key for row in rows for key, value in row.items() if value is None or value == "")
     slots = Counter(match[0].strip() for r in rows for match in SLOTS.findall(r["annotated"]))

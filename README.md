@@ -1,1 +1,76 @@
-# VyaparSLM
+# VyaparSLM-0.6B
+
+VyaparSLM is a CPU-first research project for routing English, Tamil and Tanglish small-business messages into validated JSON. It uses [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) in non-thinking mode. A small model makes local inference possible on a Windows laptop and keeps business messages on the machine when the local CLI is used.
+
+A proposal contains the version `v`, one allowed `intent`, a `language`, extracted `entities`, an optional `action`, and a `missing` array. The application validates the exact relationship among the fields. Missing required entities suppress the proposed action. The validator requires confirmation for placing or cancelling an order. The project has no external action executor.
+
+| Intent | Required entities for a proposal |
+|---|---|
+| `create_order` | `product`, positive integer `quantity` |
+| `cancel_order`, `order_status` | `order_id` |
+| `price_enquiry`, `availability_enquiry` | `product` |
+| `delivery_enquiry` | `destination` |
+| `greeting`, `thanks`, `out_of_domain`, `unsupported_action` | No proposal |
+
+Given a message such as “How much is the rice?”, the expected object is:
+
+```json
+{"v":"1","intent":"price_enquiry","language":"en","entities":{"product":"rice"},"action":{"name":"price_enquiry","requires_confirmation":false},"missing":[]}
+```
+
+## Data and evidence
+
+See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, usage of CC BY 4.0 translations, split strategy and mapping. MASSIVE primarily supplies greetings and unrelated assistant requests. Authored scenarios supply small-business actions and Tanglish. The [experiment ledger](docs/experiments.md) contains measured results and scope. The small, synthetic business test set does not establish field reliability.
+
+## Reproduce on Windows
+
+Run from the repo root. This example keeps downloads, temporary files, the environment and model artifacts under a separate project directory. Python 3.13 and uv are needed. A pinned list for the measured Windows environment is included.
+
+```powershell
+$Root = 'K:/VyaparSLM'
+New-Item -ItemType Directory -Force "$Root/cache/temp" | Out-Null
+$env:TEMP = "$Root/cache/temp"
+$env:TMP = $env:TEMP
+$env:UV_CACHE_DIR = "$Root/cache/uv"
+$env:UV_PYTHON_INSTALL_DIR = "$Root/cache/python"
+$env:HF_HOME = "$Root/cache/huggingface"
+uv venv --python 3.13 "$Root/.venv"
+$Py = "$Root/.venv/Scripts/python.exe"
+uv pip install --python $Py --torch-backend cpu -r requirements-windows-cpu.txt
+$env:USE_TF = '0'
+$env:PYTHONIOENCODING = 'utf-8'
+
+$Data = "$Root/runs/data"
+$Model = "$Root/assets/Qwen3-0.6B"
+./scripts/fetch.ps1 -Root $Root
+& $Py -m pytest -q
+& $Py -m vyaparslm.data --massive "$Root/assets/massive" --output $Data --source-cap 16
+& $Py -m vyaparslm.classical --data $Data --output "$Root/runs/classical"
+& $Py -m vyaparslm.model --model $Model --data $Data --split test --output "$Root/runs/zero-shot"
+
+& $Py -m vyaparslm.train --model $Model --data $Data --output "$Root/runs/smoke" --steps 2 --train-rows 16 --validation-rows 6 --checkpoint-every 2
+& $Py -m vyaparslm.train --model $Model --data $Data --output "$Root/runs/train"
+$Selected = (Get-Content -Raw "$Root/runs/train/training.json" | ConvertFrom-Json).best.adapter
+$Adapter = "$Root/runs/train/$Selected"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Data --split test --output "$Root/runs/evaluated"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --message 'Can you deliver to Chennai?'
+```
+
+To extend a training run, pass `--resume` with the last complete checkpoint, use the original output folder and set `--steps` beyond the checkpoint's step. Each checkpoint stores the adapter, optimizer state, RNG and manifest hash. Selection uses lowest mean completion validation loss, with test evaluation reserved for the zero-shot baseline and the selected adapted model. The PEFT adapter uses rank 4 on Qwen3 query and value projections. The CPU trainer computes the loss only on assistant response positions and uses one unpadded example per microbatch.
+
+## Local export
+
+Get a matching CPU release and source checkout of [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13056), then pass the checkout and extracted binary paths. Use a new export folder for each candidate.
+
+```powershell
+$Llama = "$Root/assets/llama-b13056"
+$Quantizer = (Get-ChildItem "$Llama/bin" -Recurse -Filter llama-quantize.exe | Select-Object -First 1).FullName
+$Server = (Get-ChildItem "$Llama/bin" -Recurse -Filter llama-server.exe | Select-Object -First 1).FullName
+$Export = "$Root/runs/export"
+& $Py -m vyaparslm.export --model $Model --adapter $Adapter --output $Export --llama-source "$Llama/source" --quantizer $Quantizer
+foreach ($type in 'F16', 'Q8_0', 'Q4_K_M') {
+    & $Py -m vyaparslm.llama --server $Server --tokenizer $Model --gguf "$Export/vyaparslm-$type.gguf" --data $Data --output "$Root/runs/gguf-$type"
+}
+```
+
+Add `--constrained` to run a separate JSON grammar experiment. ASR, customer data collection, business integrations, and financial transactions are outside the project. Logs can contain raw generated output and should stay local when evaluating private messages.

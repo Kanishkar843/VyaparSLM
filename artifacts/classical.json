@@ -1,0 +1,3895 @@
+{
+  "classifier": "character TF-IDF (2-5) with class-weighted LinearSVC",
+  "fit_seconds": 0.03897210000013729,
+  "model_bytes": 188686,
+  "training_rows": 127,
+  "data_manifest_sha256": "2f4b1603511c94d4ee9f5cb89a3a11a5a6eacc225c89f8412ef9becf21150043",
+  "splits": {
+    "validation": {
+      "latency_ms": {
+        "n": 66,
+        "min": 0.323999999636726,
+        "median": 0.8181999999123946,
+        "max": 2.984400000059395,
+        "p90": 0.9815499997785082,
+        "p95": 1.136224999982005
+      },
+      "slices": {
+        "all": {
+          "n": 66,
+          "intent_accuracy": 0.6212121212121212,
+          "intent_macro_f1": 0.2854504504504504,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "greeting": {
+              "precision": 0.6666666666666666,
+              "recall": 0.8571428571428571,
+              "f1-score": 0.75,
+              "support": 7.0
+            },
+            "order_status": {
+              "precision": 0.14285714285714285,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.2,
+              "support": 3.0
+            },
+            "out_of_domain": {
+              "precision": 0.7948717948717948,
+              "recall": 0.8857142857142857,
+              "f1-score": 0.8378378378378378,
+              "support": 35.0
+            },
+            "price_enquiry": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "thanks": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "accuracy": 0.6212121212121212,
+            "macro avg": {
+              "precision": 0.27710622710622707,
+              "recall": 0.30761904761904757,
+              "f1-score": 0.2854504504504504,
+              "support": 66.0
+            },
+            "weighted avg": {
+              "precision": 0.5517538017538017,
+              "recall": 0.6212121212121212,
+              "f1-score": 0.5814291564291564,
+              "support": 66.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                31,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/en": {
+          "n": 28,
+          "intent_accuracy": 0.75,
+          "intent_macro_f1": 0.2838095238095238,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1-score": 0.8571428571428571,
+              "support": 3.0
+            },
+            "order_status": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.8888888888888888,
+              "recall": 0.9411764705882353,
+              "f1-score": 0.9142857142857143,
+              "support": 17.0
+            },
+            "price_enquiry": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.75,
+            "macro avg": {
+              "precision": 0.23888888888888887,
+              "recall": 0.3941176470588236,
+              "f1-score": 0.2838095238095238,
+              "support": 28.0
+            },
+            "weighted avg": {
+              "precision": 0.6468253968253969,
+              "recall": 0.75,
+              "f1-score": 0.6850340136054421,
+              "support": 28.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                16,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/ta": {
+          "n": 28,
+          "intent_accuracy": 0.6071428571428571,
+          "intent_macro_f1": 0.23281853281853282,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.5,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.5714285714285714,
+              "support": 3.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.7,
+              "recall": 0.8235294117647058,
+              "f1-score": 0.7567567567567568,
+              "support": 17.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.6071428571428571,
+            "macro avg": {
+              "precision": 0.22000000000000003,
+              "recall": 0.24901960784313726,
+              "f1-score": 0.23281853281853282,
+              "support": 28.0
+            },
+            "weighted avg": {
+              "precision": 0.5142857142857142,
+              "recall": 0.6071428571428571,
+              "f1-score": 0.5563982349696636,
+              "support": 28.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                14,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/tanglish": {
+          "n": 10,
+          "intent_accuracy": 0.3,
+          "intent_macro_f1": 0.26666666666666666,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.3,
+            "macro avg": {
+              "precision": 0.25,
+              "recall": 0.3,
+              "f1-score": 0.26666666666666666,
+              "support": 10.0
+            },
+            "weighted avg": {
+              "precision": 0.25,
+              "recall": 0.3,
+              "f1-score": 0.26666666666666666,
+              "support": 10.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source/massive": {
+          "n": 36,
+          "intent_accuracy": 0.8611111111111112,
+          "intent_macro_f1": 0.834016393442623,
+          "per_class": {
+            "greeting": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1-score": 0.75,
+              "support": 4.0
+            },
+            "out_of_domain": {
+              "precision": 0.9655172413793104,
+              "recall": 0.875,
+              "f1-score": 0.9180327868852459,
+              "support": 32.0
+            },
+            "micro avg": {
+              "precision": 0.9393939393939394,
+              "recall": 0.8611111111111112,
+              "f1-score": 0.8985507246376812,
+              "support": 36.0
+            },
+            "macro avg": {
+              "precision": 0.8577586206896552,
+              "recall": 0.8125,
+              "f1-score": 0.834016393442623,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.9415708812260538,
+              "recall": 0.8611111111111112,
+              "f1-score": 0.8993624772313298,
+              "support": 36.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "greeting",
+              "out_of_domain",
+              "price_enquiry",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                28,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source/synthetic": {
+          "n": 30,
+          "intent_accuracy": 0.3333333333333333,
+          "intent_macro_f1": 0.25782051282051277,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "greeting": {
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1-score": 0.75,
+              "support": 3.0
+            },
+            "order_status": {
+              "precision": 0.14285714285714285,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.2,
+              "support": 3.0
+            },
+            "out_of_domain": {
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1-score": 0.46153846153846156,
+              "support": 3.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.5,
+              "support": 3.0
+            },
+            "thanks": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "accuracy": 0.3333333333333333,
+            "macro avg": {
+              "precision": 0.27095238095238094,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.25782051282051277,
+              "support": 30.0
+            },
+            "weighted avg": {
+              "precision": 0.27095238095238094,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.2578205128205128,
+              "support": 30.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/massive/en": {
+          "n": 18,
+          "intent_accuracy": 0.9444444444444444,
+          "intent_macro_f1": 0.9838709677419355,
+          "per_class": {
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 0.9375,
+              "f1-score": 0.967741935483871,
+              "support": 16.0
+            },
+            "micro avg": {
+              "precision": 1.0,
+              "recall": 0.9444444444444444,
+              "f1-score": 0.9714285714285714,
+              "support": 18.0
+            },
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 0.96875,
+              "f1-score": 0.9838709677419355,
+              "support": 18.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 0.9444444444444444,
+              "f1-score": 0.971326164874552,
+              "support": 18.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "greeting",
+              "out_of_domain",
+              "price_enquiry"
+            ],
+            "counts": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/massive/ta": {
+          "n": 18,
+          "intent_accuracy": 0.7777777777777778,
+          "intent_macro_f1": 0.6833333333333333,
+          "per_class": {
+            "greeting": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1-score": 0.5,
+              "support": 2.0
+            },
+            "out_of_domain": {
+              "precision": 0.9285714285714286,
+              "recall": 0.8125,
+              "f1-score": 0.8666666666666667,
+              "support": 16.0
+            },
+            "micro avg": {
+              "precision": 0.875,
+              "recall": 0.7777777777777778,
+              "f1-score": 0.8235294117647058,
+              "support": 18.0
+            },
+            "macro avg": {
+              "precision": 0.7142857142857143,
+              "recall": 0.65625,
+              "f1-score": 0.6833333333333333,
+              "support": 18.0
+            },
+            "weighted avg": {
+              "precision": 0.8809523809523809,
+              "recall": 0.7777777777777778,
+              "f1-score": 0.825925925925926,
+              "support": 18.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "greeting",
+              "out_of_domain",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                13,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/en": {
+          "n": 10,
+          "intent_accuracy": 0.4,
+          "intent_macro_f1": 0.25666666666666665,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1-score": 0.5,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.4,
+            "macro avg": {
+              "precision": 0.20833333333333331,
+              "recall": 0.4,
+              "f1-score": 0.25666666666666665,
+              "support": 10.0
+            },
+            "weighted avg": {
+              "precision": 0.20833333333333331,
+              "recall": 0.4,
+              "f1-score": 0.25666666666666665,
+              "support": 10.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/ta": {
+          "n": 10,
+          "intent_accuracy": 0.3,
+          "intent_macro_f1": 0.19523809523809524,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "f1-score": 0.2857142857142857,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.3,
+            "macro avg": {
+              "precision": 0.16666666666666666,
+              "recall": 0.3,
+              "f1-score": 0.19523809523809524,
+              "support": 10.0
+            },
+            "weighted avg": {
+              "precision": 0.16666666666666666,
+              "recall": 0.3,
+              "f1-score": 0.19523809523809524,
+              "support": 10.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/tanglish": {
+          "n": 10,
+          "intent_accuracy": 0.3,
+          "intent_macro_f1": 0.26666666666666666,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.3,
+            "macro avg": {
+              "precision": 0.25,
+              "recall": 0.3,
+              "f1-score": 0.26666666666666666,
+              "support": 10.0
+            },
+            "weighted avg": {
+              "precision": 0.25,
+              "recall": 0.3,
+              "f1-score": 0.26666666666666666,
+              "support": 10.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "latency_ms": {
+        "n": 67,
+        "min": 0.7645999999112973,
+        "median": 1.1933000000681204,
+        "max": 8.71419999975842,
+        "p90": 4.541219999919122,
+        "p95": 5.67308999989109
+      },
+      "slices": {
+        "all": {
+          "n": 67,
+          "intent_accuracy": 0.7014925373134329,
+          "intent_macro_f1": 0.4784529505582137,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "cancel_order": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "create_order": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 6.0
+            },
+            "delivery_enquiry": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.5,
+              "support": 3.0
+            },
+            "greeting": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1-score": 0.9090909090909091,
+              "support": 5.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "out_of_domain": {
+              "precision": 0.7804878048780488,
+              "recall": 0.9142857142857143,
+              "f1-score": 0.8421052631578947,
+              "support": 35.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.8,
+              "support": 3.0
+            },
+            "thanks": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "accuracy": 0.7014925373134329,
+            "macro avg": {
+              "precision": 0.5280487804878049,
+              "recall": 0.4914285714285714,
+              "f1-score": 0.4784529505582137,
+              "support": 67.0
+            },
+            "weighted avg": {
+              "precision": 0.6564737289163937,
+              "recall": 0.7014925373134329,
+              "f1-score": 0.6614796829250874,
+              "support": 67.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                32,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/en": {
+          "n": 28,
+          "intent_accuracy": 0.6428571428571429,
+          "intent_macro_f1": 0.2310810810810811,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1-score": 0.5,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.75,
+              "recall": 0.8823529411764706,
+              "f1-score": 0.8108108108108109,
+              "support": 17.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.6428571428571429,
+            "macro avg": {
+              "precision": 0.20833333333333334,
+              "recall": 0.28823529411764703,
+              "f1-score": 0.2310810810810811,
+              "support": 28.0
+            },
+            "weighted avg": {
+              "precision": 0.5386904761904762,
+              "recall": 0.6428571428571429,
+              "f1-score": 0.5815637065637065,
+              "support": 28.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                15,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/ta": {
+          "n": 28,
+          "intent_accuracy": 0.8928571428571429,
+          "intent_macro_f1": 0.6918918918918919,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1-score": 0.918918918918919,
+              "support": 17.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.8928571428571429,
+            "macro avg": {
+              "precision": 0.6849999999999999,
+              "recall": 0.7,
+              "f1-score": 0.6918918918918919,
+              "support": 28.0
+            },
+            "weighted avg": {
+              "precision": 0.8017857142857142,
+              "recall": 0.8928571428571429,
+              "f1-score": 0.8436293436293436,
+              "support": 28.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                17,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "language/tanglish": {
+          "n": 11,
+          "intent_accuracy": 0.36363636363636365,
+          "intent_macro_f1": 0.3333333333333333,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.36363636363636365,
+            "macro avg": {
+              "precision": 0.3,
+              "recall": 0.4,
+              "f1-score": 0.3333333333333333,
+              "support": 11.0
+            },
+            "weighted avg": {
+              "precision": 0.2727272727272727,
+              "recall": 0.36363636363636365,
+              "f1-score": 0.303030303030303,
+              "support": 11.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source/massive": {
+          "n": 34,
+          "intent_accuracy": 0.9411764705882353,
+          "intent_macro_f1": 0.9838709677419355,
+          "per_class": {
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 0.9375,
+              "f1-score": 0.967741935483871,
+              "support": 32.0
+            },
+            "micro avg": {
+              "precision": 1.0,
+              "recall": 0.9411764705882353,
+              "f1-score": 0.9696969696969697,
+              "support": 34.0
+            },
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 0.96875,
+              "f1-score": 0.9838709677419355,
+              "support": 34.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 0.9411764705882353,
+              "f1-score": 0.9696394686907022,
+              "support": 34.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "create_order",
+              "greeting",
+              "out_of_domain",
+              "thanks"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                30,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source/synthetic": {
+          "n": 33,
+          "intent_accuracy": 0.45454545454545453,
+          "intent_macro_f1": 0.43539682539682545,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "cancel_order": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "create_order": {
+              "precision": 0.6666666666666666,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4444444444444444,
+              "support": 6.0
+            },
+            "delivery_enquiry": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.5,
+              "support": 3.0
+            },
+            "greeting": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1-score": 0.8571428571428571,
+              "support": 3.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "out_of_domain": {
+              "precision": 0.18181818181818182,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.2857142857142857,
+              "support": 3.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.8,
+              "support": 3.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.8,
+              "support": 3.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3.0
+            },
+            "accuracy": 0.45454545454545453,
+            "macro avg": {
+              "precision": 0.5098484848484849,
+              "recall": 0.4666666666666666,
+              "f1-score": 0.43539682539682545,
+              "support": 33.0
+            },
+            "weighted avg": {
+              "precision": 0.5241046831955923,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.43621933621933623,
+              "support": 33.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/massive/en": {
+          "n": 17,
+          "intent_accuracy": 0.8823529411764706,
+          "intent_macro_f1": 0.9666666666666667,
+          "per_class": {
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1-score": 0.9333333333333333,
+              "support": 16.0
+            },
+            "micro avg": {
+              "precision": 1.0,
+              "recall": 0.8823529411764706,
+              "f1-score": 0.9375,
+              "support": 17.0
+            },
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 0.9375,
+              "f1-score": 0.9666666666666667,
+              "support": 17.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 0.8823529411764706,
+              "f1-score": 0.9372549019607843,
+              "support": 17.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "create_order",
+              "greeting",
+              "out_of_domain",
+              "thanks"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                14,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/massive/ta": {
+          "n": 17,
+          "intent_accuracy": 1.0,
+          "intent_macro_f1": 1.0,
+          "per_class": {
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 16.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 17.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 17.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "greeting",
+              "out_of_domain"
+            ],
+            "counts": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                16
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/en": {
+          "n": 11,
+          "intent_accuracy": 0.2727272727272727,
+          "intent_macro_f1": 0.17857142857142855,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1-score": 0.5,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "f1-score": 0.2857142857142857,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.2727272727272727,
+            "macro avg": {
+              "precision": 0.15,
+              "recall": 0.3,
+              "f1-score": 0.17857142857142855,
+              "support": 11.0
+            },
+            "weighted avg": {
+              "precision": 0.13636363636363635,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.16233766233766234,
+              "support": 11.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/ta": {
+          "n": 11,
+          "intent_accuracy": 0.7272727272727273,
+          "intent_macro_f1": 0.64,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.7272727272727273,
+            "macro avg": {
+              "precision": 0.625,
+              "recall": 0.7,
+              "f1-score": 0.64,
+              "support": 11.0
+            },
+            "weighted avg": {
+              "precision": 0.6590909090909091,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.6727272727272727,
+              "support": 11.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "source_language/synthetic/tanglish": {
+          "n": 11,
+          "intent_accuracy": 0.36363636363636365,
+          "intent_macro_f1": 0.3333333333333333,
+          "per_class": {
+            "availability_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "cancel_order": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "create_order": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "delivery_enquiry": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "greeting": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "order_status": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "out_of_domain": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "price_enquiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "thanks": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "unsupported_action": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "accuracy": 0.36363636363636365,
+            "macro avg": {
+              "precision": 0.3,
+              "recall": 0.4,
+              "f1-score": 0.3333333333333333,
+              "support": 11.0
+            },
+            "weighted avg": {
+              "precision": 0.2727272727272727,
+              "recall": 0.36363636363636365,
+              "f1-score": 0.303030303030303,
+              "support": 11.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "availability_enquiry",
+              "cancel_order",
+              "create_order",
+              "delivery_enquiry",
+              "greeting",
+              "order_status",
+              "out_of_domain",
+              "price_enquiry",
+              "thanks",
+              "unsupported_action"
+            ],
+            "counts": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "model_load_seconds": 0.04564840000011827
+}

@@ -12,7 +12,7 @@ dependencies = [
 [project.optional-dependencies]
 ml = [
   "torch>=2.7,<3",
-  "transformers>=4.57,<5",
+  "transformers>=4.55,<5",
   "peft>=0.17,<0.19",
   "trl>=0.24,<0.27",
 ]
@@ -25,3 +25,9 @@ build-backend = "setuptools.build_meta"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["vyaparslm*"]
+
+[tool.setuptools.package-data]
+vyaparslm = ["business.json"]
