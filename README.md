@@ -60,7 +60,7 @@ To extend a training run, pass `--resume` with the last complete checkpoint, use
 
 If the final weight download repeatedly resets, run `& $Py scripts/fetch_weights.py --root $Root --workers 48`. The range downloader preserves progress between attempts and checks the complete file against the pinned Hugging Face SHA-256.
 
-CPU evaluation times the first 12 requests individually and batches the remaining prompts in groups of four. Use `--batch-size 1` to time every request individually. Single-request timings exclude batch results.
+CPU evaluation times the first 12 requests individually and batches the remaining prompts in groups of four. Use `--batch-size 1` to time every request individually. Single-request timings exclude batch results. To compare the saved clean and perturbed predictions, run `python -m vyaparslm.diagnostics --data <prepared-data> --original <clean-run> --perturbed <perturbed-run> --output <new-report.json>`. The diagnostic checks row coverage and reports strict scoring separately from scoring after removal of a single outer JSON fence.
 
 ## Local export
 
