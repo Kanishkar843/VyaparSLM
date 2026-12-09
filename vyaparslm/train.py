@@ -35,6 +35,7 @@ class Config:
     validation_rows: int
     train_rows: int
     gradient_checkpointing: bool
+    stratified_first_epoch: bool = False
 
     def __post_init__(self):
         if self.dtype not in {"float32", "bfloat16"}:
@@ -87,12 +88,13 @@ def save_checkpoint(output, step, model, optimizer, report):
     return path
 
 
-def selected_row(data, update, index, accumulation, seed, schedule):
+def selected_row(data, update, index, accumulation, seed, schedule, stratified_first_epoch=False):
     position = update * accumulation + index
     epoch, slot = divmod(position, len(data))
     if epoch not in schedule:
         order = list(range(len(data)))
-        random.Random(seed + epoch).shuffle(order)
+        if epoch != 0 or not stratified_first_epoch:
+            random.Random(seed + epoch).shuffle(order)
         schedule.clear()
         schedule[epoch] = order
     return data[schedule[epoch][slot]]
@@ -177,7 +179,8 @@ def train(args, config):
         prior = json.loads((args.resume / "training.json").read_text(encoding="utf-8"))
         permitted_changes = {"steps", "checkpoint_every"}
         if prior["base"] != report["base"] or prior["data_manifest_sha256"] != manifest_hash or any(
-            prior["config"][key] != value for key, value in report["config"].items() if key not in permitted_changes
+            (prior["config"].get(key, False) if key == "stratified_first_epoch" else prior["config"][key]) != value
+            for key, value in report["config"].items() if key not in permitted_changes
         ):
             raise ValueError("resume configuration or dataset differs from checkpoint")
         state = torch.load(args.resume / "trainer.pt", map_location="cpu", weights_only=True)
@@ -204,7 +207,9 @@ def train(args, config):
         optimizer.zero_grad(set_to_none=True)
         batch_loss = 0.0
         for index in range(config.accumulation):
-            example = selected_row(training, step, index, config.accumulation, config.seed, schedule)
+            example = selected_row(
+                training, step, index, config.accumulation, config.seed, schedule, config.stratified_first_epoch,
+            )
             loss = loss_for(model, example) / config.accumulation
             if not torch.isfinite(loss):
                 raise ValueError("nonfinite training loss")
@@ -262,6 +267,8 @@ def main():
     for name in integer_overrides:
         parser.add_argument(f"--{name}", type=int)
     parser.add_argument("--learning-rate", type=float)
+    parser.add_argument("--stratified-first-epoch", action="store_true", default=None,
+                        help="visit the seeded stratified order before shuffling later epochs")
     args = parser.parse_args()
     if (args.validate_every is not None and args.validate_every < 1) or args.min_available_mib < 0:
         parser.error("validation cadence must be positive and memory floor must be nonnegative")
@@ -270,6 +277,8 @@ def main():
         key = name.replace("-", "_")
         if (value := getattr(args, key)) is not None:
             overrides[key] = value
+    if args.stratified_first_epoch is not None:
+        overrides["stratified_first_epoch"] = args.stratified_first_epoch
     config = replace(read_config(args.config), **overrides)
     configure(config.threads)
     train(args, config)

@@ -99,3 +99,20 @@ def test_adapter_only_warm_start_and_subsequent_exact_resume(tmp_path, monkeypat
     assert [entry["step"] for entry in final["history"]] == [1, 2]
     assert {int(param["step"]) for param in state["optimizer"]["state"].values()} == {2}
     assert loaded == [source, args.resume]
+
+
+def test_stratified_first_epoch_is_exactly_resumable():
+    from vyaparslm.train import selected_row
+
+    dataset = list("abcdefgh")
+    state = {}
+    actual = [
+        selected_row(dataset, position // 2, position % 2, 2, 843, state, True)
+        for position in range(16)
+    ]
+    assert actual[:8] == dataset
+    assert sorted(actual[8:]) == dataset
+    assert [
+        selected_row(dataset, position // 2, position % 2, 2, 843, {}, True)
+        for position in range(6, 16)
+    ] == actual[6:]

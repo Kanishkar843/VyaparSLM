@@ -1,0 +1,18 @@
+{
+  "seed": 843,
+  "validation_screen_rows": 24,
+  "screen_steps": 12,
+  "final_steps": 64,
+  "final_validation_every": 16,
+  "selection_weights": {
+    "intent_macro_f1": 0.45,
+    "entity_f1": 0.30,
+    "raw_intent_macro_f1": 0.15,
+    "schema_validity": 0.10
+  },
+  "trials": [
+    {"name": "warm-r4", "start": "selected-adapter", "rank": 4, "alpha": 8, "learning_rate": 0.0002, "accumulation": 2},
+    {"name": "base-r8", "start": "base", "rank": 8, "alpha": 16, "learning_rate": 0.0005, "accumulation": 2},
+    {"name": "base-r16", "start": "base", "rank": 16, "alpha": 32, "learning_rate": 0.001, "accumulation": 4}
+  ]
+}
