@@ -30,4 +30,4 @@ testpaths = ["tests"]
 include = ["vyaparslm*"]
 
 [tool.setuptools.package-data]
-vyaparslm = ["business.json"]
+vyaparslm = ["business.json", "independent.json"]
