@@ -98,13 +98,49 @@ def selected_row(data, update, index, accumulation, seed, schedule):
     return data[schedule[epoch][slot]]
 
 
+def warm_start_identity(path, config, base):
+    prior = json.loads((path / "training.json").read_text(encoding="utf-8"))
+    adapter = json.loads((path / "adapter_config.json").read_text(encoding="utf-8"))
+    if not base["weights_sha256"] or prior["base"] != base:
+        raise ValueError("warm-start checkpoint base weights differ from the requested base")
+    if (
+        adapter["peft_type"] != "LORA"
+        or adapter["task_type"] != "CAUSAL_LM"
+        or adapter["r"] != config.rank
+        or adapter["lora_alpha"] != config.alpha
+        or set(adapter["target_modules"] or ()) != {"q_proj", "v_proj"}
+        or adapter.get("rank_pattern")
+        or adapter.get("alpha_pattern")
+    ):
+        raise ValueError("warm-start checkpoint requires matching LoRA rank, alpha, and target modules")
+    return {
+        "type": "adapter_only",
+        "checkpoint": path.name,
+        "source_step": prior["history"][-1]["step"],
+        "adapter_sha256": sha(path / "adapter_model.safetensors"),
+        "source_data_manifest_sha256": prior["data_manifest_sha256"],
+    }
+
+
 def train(args, config):
     from peft import LoraConfig, PeftModel, get_peft_model
+
+    source = args.resume or args.warm_start_adapter
+    if args.warm_start_adapter and (
+        args.output.resolve().is_relative_to(args.warm_start_adapter.resolve())
+        or (args.output.exists() and any(args.output.iterdir()))
+    ):
+        raise ValueError("adapter-only warm start requires a new or empty output directory outside the source checkpoint")
 
     torch.manual_seed(config.seed)
     random.seed(config.seed)
     env = environment()
     start = perf_counter()
+    base = model_identity(args.model)
+    initialization = (
+        warm_start_identity(args.warm_start_adapter, config, base)
+        if args.warm_start_adapter else {"type": "base_model"}
+    )
     tokenizer, model = load(args.model, dtype=config.dtype)
     model.config.use_cache = False
     for name in ("q_proj", "v_proj"):
@@ -121,14 +157,14 @@ def train(args, config):
     if not training or not validation:
         raise ValueError("both the train and validation splits must be nonempty")
     manifest_hash = sha(args.data / "manifest.json")
-    model = (PeftModel.from_pretrained(model, args.resume, is_trainable=True, local_files_only=True)
-             if args.resume else get_peft_model(model, lora))
+    model = (PeftModel.from_pretrained(model, source, is_trainable=True, local_files_only=True)
+             if source else get_peft_model(model, lora))
     if config.gradient_checkpointing:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     weights = [param for param in model.parameters() if param.requires_grad]
     optimizer = torch.optim.AdamW(weights, lr=config.learning_rate)
     report = {
-        "config": asdict(config), "base": model_identity(args.model), "commit": git_revision(),
+        "config": asdict(config), "base": base, "commit": git_revision(), "initialization": initialization,
         "data_manifest_sha256": manifest_hash, "environment": env, "train_samples": len(training),
         "validation_samples": len(validation), "trainable_parameters": sum(param.numel() for param in weights),
         "target_modules": ["q_proj", "v_proj"], "best": None, "history": [],
@@ -148,6 +184,7 @@ def train(args, config):
         optimizer.load_state_dict(state["optimizer"])
         torch.set_rng_state(state["torch_rng"])
         report["history"], report["best"] = prior["history"], prior["best"]
+        report["initialization"] = prior.get("initialization", initialization)
         step = report["history"][-1]["step"]
         if args.resume.resolve().parent != args.output.resolve() or step >= config.steps:
             raise ValueError("resume requires the original output directory and a higher step target")
@@ -156,7 +193,7 @@ def train(args, config):
         raise ValueError("use an empty output folder or resume its checkpoint")
     start_step = step
     report["resumed_from_step"] = start_step if args.resume else None
-    report["resume_type"] = "full_state" if args.resume else None
+    report["resume_type"] = "full_state" if args.resume else "adapter_only" if args.warm_start_adapter else None
     schedule = {}
     process = psutil.Process()
     minimum = report["minimum_available_bytes"]
@@ -213,17 +250,26 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/cpu.toml"))
     for name in ("model", "data", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    parser.add_argument("--resume", type=Path)
+    starting_point = parser.add_mutually_exclusive_group()
+    starting_point.add_argument("--resume", type=Path, help="restore a complete trainer checkpoint")
+    starting_point.add_argument(
+        "--warm-start-adapter", type=Path, help="start a new run from compatible LoRA weights with fresh optimizer state",
+    )
     parser.add_argument("--validate-every", type=int, help="validation cadence independent of recovery saves")
     parser.add_argument("--min-available-mib", type=int, default=0, help="pause safely below this free physical RAM")
-    for name in ("steps", "train-rows", "validation-rows", "checkpoint-every", "threads"):
+    integer_overrides = ("steps", "train-rows", "validation-rows", "checkpoint-every", "threads",
+                         "rank", "alpha", "accumulation")
+    for name in integer_overrides:
         parser.add_argument(f"--{name}", type=int)
+    parser.add_argument("--learning-rate", type=float)
     args = parser.parse_args()
     if (args.validate_every is not None and args.validate_every < 1) or args.min_available_mib < 0:
         parser.error("validation cadence must be positive and memory floor must be nonnegative")
-    overrides = {key: getattr(args, key) for key in
-                 ("steps", "train_rows", "validation_rows", "checkpoint_every", "threads")
-                 if getattr(args, key) is not None}
+    overrides = {}
+    for name in (*integer_overrides, "learning-rate"):
+        key = name.replace("-", "_")
+        if (value := getattr(args, key)) is not None:
+            overrides[key] = value
     config = replace(read_config(args.config), **overrides)
     configure(config.threads)
     train(args, config)
