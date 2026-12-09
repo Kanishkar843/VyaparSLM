@@ -5,6 +5,8 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [string]$Root = 'K:/VyaparSLM',
     [string]$Python,
+    [string]$Data,
+    [ValidateSet(12, 24)][int]$Prompts = 12,
     [switch]$NoGrammar
 )
 
@@ -13,7 +15,9 @@ $PSNativeCommandUseErrorActionPreference = $false
 if (!$Python) { $Python = Join-Path $Root '.venv313/Scripts/python.exe' }
 $repo = "$root/repo"
 $base = "$root/assets/Qwen3-0.6B"
-$data = "$root/runs/data"
+$frozenData = "$root/runs/data"
+if (!$Data) { $Data = $frozenData }
+$Data = (Resolve-Path -LiteralPath $Data).Path
 $llama = "$root/assets/llama-b13056"
 $converter = "$llama/source/convert_hf_to_gguf.py"
 $quantizer = "$llama/bin/llama-quantize.exe"
@@ -30,7 +34,8 @@ if (!$Output.StartsWith("$runRoot\", [StringComparison]::OrdinalIgnoreCase)) {
 if (Test-Path -LiteralPath $Output) { throw "Output directory already exists: $Output" }
 foreach ($path in @($Python, $helperPath, "$Adapter/adapter_model.safetensors", "$Adapter/training.json",
         "$AdapterEvaluation/evaluation.json", "$AdapterEvaluation/predictions.jsonl", "$base/model.safetensors",
-        "$data/manifest.json", "$data/test.jsonl", $converter, $quantizer, $server)) {
+        "$Data/manifest.json", "$Data/test.jsonl", "$frozenData/manifest.json", "$frozenData/test.jsonl",
+        $converter, $quantizer, $server)) {
     if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing prerequisite: $path" }
 }
 
@@ -95,7 +100,8 @@ function Check-File {
 }
 
 $selection = "$Output/benchmark-data"
-if (!(Run-Stage 'prepare-parity' $Python @($helperPath, 'prepare', '--data', $data, '--adapter', $Adapter,
+if (!(Run-Stage 'prepare-parity' $Python @($helperPath, 'prepare', '--data', $Data,
+        '--frozen-data', $frozenData, '--prompts', "$Prompts", '--adapter', $Adapter,
         '--adapter-evaluation', $AdapterEvaluation, '--output', $Output))) { exit 1 }
 
 $export = "$Output/model"
