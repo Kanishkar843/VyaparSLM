@@ -204,3 +204,30 @@ $Adapter = "$Root/runs/qwen-train/checkpoint-000056"
 - `c75a3bc925fe` Publish trained held-out and paired robustness results
 
 <!-- /vyaparslm-continuation -->
+
+<!-- vyaparslm-improvement -->
+
+## Data balancing and CPU tuning experiment
+
+Run on the existing Windows CPU workflow with the pinned Qwen3-0.6B base and seed 843. The prior release reached global step 64 and selected checkpoint 56. An exact replay of steps 57 through 64 matched the saved training losses and final validation loss. This reprise used a copy of checkpoint 56.
+
+The replay's step-64 training loss was 0.0892 and validation loss was 0.1691. All 5 training-sample forwards had finite completion-only loss. See [data diagnostics](data_diagnostics.md) and [pipeline diagnostics](pipeline_diagnostics.md).
+
+Training grew from 127 to 335 examples with 208 authored additions. Every intent-language group has at least 10 rows in the augmented pool. The original 66 validation and 67 test rows stayed byte-for-byte identical. Validation has zero gold clarification cases. The independent 54-row holdout was authored separately and passed overlap checks against original and augmented training. All Tanglish measurements use synthetic examples.
+
+### Validation-only sweep
+
+The CPU budget used three compound configurations. This screen varies rank, learning rate, initialization and accumulation across configurations, so individual effects cannot be isolated. All trials used the seeded stratified first-pass order and one unpadded row per microbatch. Rank 16 accumulated four rows per update. The other trials accumulated two. Rank 4 initialized from the existing step-56 adapter with fresh optimizer state. Ranks 8 and 16 initialized from the base weights.
+
+Selection used a fixed 24-row stratified validation subset. The weighted score was 45% contract intent macro-F1, 30% entity micro-F1, 15% raw intent macro-F1 and 10% schema validity. The original held-out and independent scores do not enter selection.
+
+| Configuration | Rank / alpha | LR | Effective batch | Updates | Last train loss | Validation loss | Raw intent | Contract intent | Entity F1 | Schema validity | Selection score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prior selected adapter | 4 / 8 | 0.0002 | 2 | 56 | — | 0.1441 | 33.3% | 29.2% | 0.000 | 87.5% | 0.1872 |
+| warm-r4 | 4 / 8 | 0.0002 | 2 | 12 | 0.2062 | 0.1490 | 41.7% | 33.3% | 0.111 | 87.5% | 0.2514 |
+| base-r8 | 8 / 16 | 0.0005 | 2 | 12 | 0.3405 | 0.1874 | 29.2% | 25.0% | 0.000 | 91.7% | 0.2175 |
+| base-r16 | 16 / 32 | 0.001 | 4 | 12 | 0.1827 | 0.1834 | 50.0% | 20.8% | 0.211 | 25.0% | 0.2701 |
+
+See [the CPU sweep configuration](../configs/cpu_improvement.json), [the locked holdout instructions](independent_evaluation.md) and [machine-readable measurements](../artifacts/cpu_improvement_summary.json).
+
+<!-- /vyaparslm-improvement -->
