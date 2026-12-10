@@ -228,6 +228,14 @@ Selection used a fixed 24-row stratified validation subset. The weighted score w
 | base-r8 | 8 / 16 | 0.0005 | 2 | 12 | 0.3405 | 0.1874 | 29.2% | 25.0% | 0.000 | 91.7% | 0.2175 |
 | base-r16 | 16 / 32 | 0.001 | 4 | 12 | 0.1827 | 0.1834 | 50.0% | 20.8% | 0.211 | 25.0% | 0.2701 |
 
+The winning screen was **base-r16**. It resumed from its own step 12 through step 64. Final selection compared the screen checkpoint, the lowest validation-loss checkpoint and the final checkpoint on the same validation prompts. The selected checkpoint was **checkpoint-000064** with score **0.4436**. The final update logged training loss 0.0799 and validation loss 0.0950.
+
+| Candidate | Raw intent | Contract intent | Entity F1 | Schema validity | Selection score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| checkpoint-000012 | 50.0% | 20.8% | 0.211 | 25.0% | 0.2701 |
+| checkpoint-000048 | 62.5% | 58.3% | 0.000 | 95.8% | 0.4081 |
+| checkpoint-000064 | 62.5% | 58.3% | 0.000 | 95.8% | 0.4436 |
+
 See [the CPU sweep configuration](../configs/cpu_improvement.json), [the locked holdout instructions](independent_evaluation.md) and [machine-readable measurements](../artifacts/cpu_improvement_summary.json).
 
 <!-- /vyaparslm-improvement -->
