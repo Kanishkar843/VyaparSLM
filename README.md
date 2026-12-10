@@ -35,6 +35,22 @@ The second training run (LoRA rank 16) completed **64 optimizer steps** on the W
 
 The original 67-row test and a separate 54-row multilingual test measure how well the selected checkpoint generalizes. See the [experiment results](docs/results.md#data-balancing-and-cpu-tuning-experiment) and [machine-readable tuning summary](artifacts/cpu_improvement_summary.json).
 
+<!-- rank16-holdout -->
+### Held-out comparison
+
+Scores use the raw replies. Contract intent requires both the correct intent and a schema-valid proposal. Semantic exact match requires the entire proposal to match.
+
+| Holdout | Adapter | Correct intent | Contract intent | Valid JSON | Valid schema | Entity F1 | Semantic exact match |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | Original | 38/67 (56.7%) | 35/67 (52.2%) | 67/67 (100.0%) | 56/67 (83.6%) | 0.071 | 35/67 (52.2%) |
+| Original | Rank 16 | 41/67 (61.2%) | 39/67 (58.2%) | 65/67 (97.0%) | 60/67 (89.6%) | 0.000 | 23/67 (34.3%) |
+| Independent | Original | 16/54 (29.6%) | 13/54 (24.1%) | 53/54 (98.1%) | 44/54 (81.5%) | 0.326 | 10/54 (18.5%) |
+| Independent | Rank 16 | 37/54 (68.5%) | 33/54 (61.1%) | 54/54 (100.0%) | 49/54 (90.7%) | 0.000 | 15/54 (27.8%) |
+
+On the original holdout, intent routing improved, but exact proposals fell from 35 to 23. The rank-16 adapter missed every scored entity and returned malformed JSON twice. All Tanglish examples are synthetic.
+
+<!-- /rank16-holdout -->
+
 ## Original model results
 
 Fine-tuning completed all 64 optimizer steps on the Windows CPU. The full-state resume from step 40 took **331.8 seconds**. Checkpoint **56** had the lowest validation loss (**0.1441**) and was selected before running the held-out test. All **21 tests** passed.

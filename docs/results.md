@@ -228,6 +228,8 @@ Selection used a fixed 24-row stratified validation subset. The weighted score w
 | base-r8 | 8 / 16 | 0.0005 | 2 | 12 | 0.3405 | 0.1874 | 29.2% | 25.0% | 0.000 | 91.7% | 0.2175 |
 | base-r16 | 16 / 32 | 0.001 | 4 | 12 | 0.1827 | 0.1834 | 50.0% | 20.8% | 0.211 | 25.0% | 0.2701 |
 
+The winning run consumed 256 example exposures, including 256 distinct examples from the training pool. Recorded training time for this run was 2508.4 seconds including its screen and continuation.
+
 The winning screen was **base-r16**. It resumed from its own step 12 through step 64. Final selection compared the screen checkpoint, the lowest validation-loss checkpoint and the final checkpoint on the same validation prompts. The selected checkpoint was **checkpoint-000064** with score **0.4436**. The final update logged training loss 0.0799 and validation loss 0.0950.
 
 | Candidate | Raw intent | Contract intent | Entity F1 | Schema validity | Selection score |
@@ -235,6 +237,30 @@ The winning screen was **base-r16**. It resumed from its own step 12 through ste
 | checkpoint-000012 | 50.0% | 20.8% | 0.211 | 25.0% | 0.2701 |
 | checkpoint-000048 | 62.5% | 58.3% | 0.000 | 95.8% | 0.4081 |
 | checkpoint-000064 | 62.5% | 58.3% | 0.000 | 95.8% | 0.4436 |
+
+### Before vs after on held-out data
+
+Strict scoring uses the model's reply as returned. Entity F1 requires an exact field and value match. Macro entity F1 averages observed fields. Fence-stripped scores, source slices and errors by intent are recorded in the aggregate JSON.
+
+| Test / model | n | Raw intent | Contract intent | Contract macro-F1 | Entity micro-F1 | Entity macro-F1 | JSON valid | Schema valid | Semantic exact | Clarification F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| frozen / baseline | 67 | 56.7% | 52.2% | 0.246 | 0.071 | 0.045 | 100.0% | 83.6% | 52.2% | 0.000 |
+| frozen / candidate | 67 | 61.2% | 58.2% | 0.565 | 0.000 | 0.000 | 97.0% | 89.6% | 34.3% | 0.105 |
+| independent / baseline | 54 | 29.6% | 24.1% | 0.241 | 0.326 | 0.362 | 98.1% | 81.5% | 18.5% | 0.000 |
+| independent / candidate | 54 | 68.5% | 61.1% | 0.632 | 0.000 | 0.000 | 100.0% | 90.7% | 27.8% | 0.417 |
+
+| Test / language | n | Raw intent before → after | Entity micro-F1 before → after | Schema valid before → after |
+| --- | ---: | ---: | ---: | ---: |
+| frozen / en | 28 | 78.6% → 85.7% | 0.222 → 0.000 | 82.1% → 78.6% |
+| frozen / ta | 28 | 46.4% → 39.3% | 0.000 → 0.000 | 78.6% → 96.4% |
+| frozen / tanglish | 11 | 27.3% → 54.5% | 0.000 → 0.000 | 100.0% → 100.0% |
+| independent / en | 18 | 55.6% → 100.0% | 0.625 → 0.000 | 83.3% → 83.3% |
+| independent / ta | 18 | 11.1% → 44.4% | 0.000 → 0.000 | 72.2% → 100.0% |
+| independent / tanglish | 18 | 22.2% → 61.1% | 0.308 → 0.000 | 88.9% → 88.9% |
+
+The most frequent frozen errors were unexpected clarification fields (35), intent mismatch (21), missing entity (19), action mismatch (17), invalid schema (5), invalid json (2). An example may have several error categories.
+
+The most frequent independent errors were unexpected clarification fields (31), missing entity (23), action mismatch (21), intent mismatch (16), invalid schema (5), missing clarification fields (4). An example may have several error categories.
 
 See [the CPU sweep configuration](../configs/cpu_improvement.json), [the locked holdout instructions](independent_evaluation.md) and [machine-readable measurements](../artifacts/cpu_improvement_summary.json).
 
