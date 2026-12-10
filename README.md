@@ -22,7 +22,20 @@ The following object is the expected result for “How much is the rice?”
 
 See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, usage of CC BY 4.0 translations, split strategy and mapping. MASSIVE primarily supplies greetings and unrelated assistant requests. Authored scenarios supply small-business actions and Tanglish. The [experiment ledger](docs/experiments.md) and [Windows CPU results](docs/results.md) contain measured results and scope. The small, synthetic business test set does not establish field reliability.
 
-## Measured results
+## CPU fine-tuning results
+
+The second training run (LoRA rank 16) completed **64 optimizer steps** on the Windows CPU using a 335-row training set. Checkpoint 64 won selection on 24 validation prompts. Both adapters saw the same prompts.
+
+| Validation metric | Original adapter (step 56) | Rank-16 adapter (step 64) |
+| --- | ---: | ---: |
+| Raw intent accuracy | 8/24 (33.3%) | 15/24 (62.5%) |
+| Schema-valid intent accuracy | 7/24 (29.2%) | 14/24 (58.3%) |
+| Schema-valid responses | 21/24 (87.5%) | 23/24 (95.8%) |
+| Entity micro-F1 | 0.000 | 0.000 |
+
+The original 67-row test and a separate 54-row multilingual test measure how well the selected checkpoint generalizes. See the [experiment results](docs/results.md#data-balancing-and-cpu-tuning-experiment) and [machine-readable tuning summary](artifacts/cpu_improvement_summary.json).
+
+## Original model results
 
 Fine-tuning completed all 64 optimizer steps on the Windows CPU. The full-state resume from step 40 took **331.8 seconds**. Checkpoint **56** had the lowest validation loss (**0.1441**) and was selected before running the held-out test. All **21 tests** passed.
 
