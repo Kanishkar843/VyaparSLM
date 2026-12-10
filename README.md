@@ -24,7 +24,7 @@ See the [data audit](docs/data_audit.md) for the pinned Hugging Face revision, u
 
 ## CPU fine-tuning results
 
-The second training run (LoRA rank 16) completed **64 optimizer steps** on the Windows CPU using a 335-row training set. Checkpoint 64 won selection on 24 validation prompts. Both adapters saw the same prompts.
+The research checkpoint `VyaparSLM-0.6B-r16-step64` (LoRA rank 16) completed **64 optimizer steps** on the Windows CPU using a 335-row training set. Checkpoint 64 won selection on 24 validation prompts. Both adapters saw the same prompts.
 
 | Validation metric | Original adapter (step 56) | Rank-16 adapter (step 64) |
 | --- | ---: | ---: |
@@ -47,9 +47,22 @@ Scores use the raw replies. Contract intent requires both the correct intent and
 | Independent | Original | 16/54 (29.6%) | 13/54 (24.1%) | 53/54 (98.1%) | 44/54 (81.5%) | 0.326 | 10/54 (18.5%) |
 | Independent | Rank 16 | 37/54 (68.5%) | 33/54 (61.1%) | 54/54 (100.0%) | 49/54 (90.7%) | 0.000 | 15/54 (27.8%) |
 
-On the original holdout, intent routing improved, but exact proposals fell from 35 to 23. The rank-16 adapter missed every scored entity and returned malformed JSON twice. All Tanglish examples are synthetic.
+On the original holdout, intent routing improved, but exact proposals fell from 35 to 23. The rank-16 adapter returned empty entities throughout both holdouts. Two original-holdout replies repeated a JSON key and failed strict decoding. All Tanglish examples are synthetic.
 
 <!-- /rank16-holdout -->
+
+### Rank-16 CPU exports
+
+All three GGUFs ran on the 16 GB Windows laptop with four CPU threads. The benchmark used the same 24 prompts for each format. Latency covers the full reply, with 23 warm requests per format.
+
+| Format | Warm median | Warm p95 | Median generation | Correct intent | Schema-valid |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| F16 | 2.71 s | 2.97 s | 21.64 tok/s | 15/24 | 21/24 |
+| Q8_0 | 2.69 s | 3.15 s | 36.18 tok/s | 15/24 | 21/24 |
+| Q4_K_M | 1.51 s | 1.88 s | 47.55 tok/s | 14/24 | 18/24 |
+| Q4_K_M with grammar | 1.53 s | 1.80 s | 44.47 tok/s | 14/24 | 23/24 |
+
+All 37 project tests passed. Every GGUF run produced 24/24 strict JSON replies on this benchmark. The [full results](docs/results.md#matched-cpu-export-benchmark) include sampled peak RAM, cold performance, artifact hashes and the matched comparison with the original Q8_0 model.
 
 ## Original model results
 

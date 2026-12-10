@@ -262,6 +262,52 @@ The most frequent frozen errors were unexpected clarification fields (35), inten
 
 The most frequent independent errors were unexpected clarification fields (31), missing entity (23), action mismatch (21), intent mismatch (16), invalid schema (5), missing clarification fields (4). An example may have several error categories.
 
+The selected adapter produced empty entity objects throughout both holdouts. The 24 validation prompts contained 15 labeled entity fields across 13 rows, and the checkpoint also produced zero extracted fields there. In contrast, 108 of the 256 training examples it saw had at least one populated entity. Two original-holdout replies repeated the `missing` key, which the strict JSON decoder rejects. Correctly routing an intent frequently left the corresponding business action incomplete.
+
+### Matched CPU export benchmark
+
+Four CPU threads, the same 24 prompts, greedy non-thinking generation and a 112-token cap. Warm statistics use 23 requests. Peak working set is the maximum of request-time samples.
+
+| Format | Size bytes | SHA-256 | Verified |
+| --- | ---: | --- | --- |
+| F16 | 1,198,182,240 | `4b639a1f7d91fa462078c9758cb21c394ea5dc67a8a69ed6c6dd49299f6d1421` | Yes |
+| Q8_0 | 639,446,880 | `03570b147b8edde3144dffff0f23305ef5b2d7e296bfd25198219cf3769dd9e9` | Yes |
+| Q4_K_M | 396,704,608 | `0e2d5afd09901376ac371497d9b35b9dc59e31c7644af8fee37b507513550777` | Yes |
+
+| Format | Load s | Cold first s | Warm first median s | Warm tok/s | Median request s | p95 request s | Peak sampled GiB | Raw intent | Schema validity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| merged | 0.873 | 1.949 | 1.793 | 7.77 | 5.352 | 5.865 | 2.68 | 62.5% | 87.5% |
+| F16 | 1.179 | 1.261 | 1.402 | 21.64 | 2.715 | 2.973 | 1.29 | 62.5% | 87.5% |
+| Q8_0 | 0.749 | 1.711 | 1.931 | 36.18 | 2.691 | 3.151 | 0.77 | 62.5% | 87.5% |
+| Q4_K_M | 0.767 | 0.785 | 0.918 | 47.55 | 1.513 | 1.877 | 0.74 | 58.3% | 75.0% |
+| Q4_K_M-constrained | 0.864 | 0.839 | 0.921 | 44.47 | 1.526 | 1.802 | 0.74 | 58.3% | 95.8% |
+
+Q8_0 changed raw intent by +0.0 percentage points and schema validity by +0.0 points relative to F16 on the matched prompts.
+
+Q4_K_M changed raw intent by -4.2 percentage points and schema validity by -12.5 points relative to F16 on the matched prompts.
+
+On these same 24 prompts, prior Q8_0 warm generation was 34.09 tok/s with 3.012 s median and 3.357 s p95 total latency. The tuned Q8_0 was 36.18 tok/s with 2.691 s median and 3.151 s p95.
+
+The pinned Windows environment passed all 37 tests.
+
+### Reproduce the local experiment
+
+From the repo root, define the pinned Python and Windows project paths as in the README. Stage the added rows and the verified independent holdout using the commands in their respective data guides. Use fresh output directories for generation and export.
+
+~~~powershell
+$DataV2 = "$Root/runs/data-augmented"
+$Holdout = "$Root/runs/improvement/independent-v1-checked"
+$Rank16 = "$Root/runs/improvement/base-r16"
+& $Py -m vyaparslm.train --model $Model --data $DataV2 --output $Rank16 --train-rows 335 --steps 12 --rank 16 --alpha 32 --learning-rate 0.001 --accumulation 4 --stratified-first-epoch --checkpoint-every 4 --validate-every 12 --min-available-mib 768
+& $Py -m vyaparslm.model --model $Model --adapter "$Rank16/checkpoint-000012" --data $DataV2 --split validation --limit 24 --batch-size 6 --timed-rows 1 --output "$Root/runs/improvement/rank16-validation"
+& $Py -m vyaparslm.train --model $Model --data $DataV2 --output $Rank16 --resume "$Rank16/checkpoint-000012" --train-rows 335 --steps 64 --rank 16 --alpha 32 --learning-rate 0.001 --accumulation 4 --stratified-first-epoch --checkpoint-every 4 --validate-every 16 --min-available-mib 768
+$Adapter = "$Rank16/checkpoint-000064"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $DataV2 --split test --output "$Root/runs/improvement/frozen-replay"
+& $Py -m vyaparslm.model --model $Model --adapter $Adapter --data $Holdout --split test --batch-size 6 --timed-rows 1 --output "$Root/runs/improvement/holdout-replay"
+& $Py -m vyaparslm.independent score --data $Holdout --predictions "$Root/runs/improvement/holdout-replay" --output "$Root/runs/improvement/holdout-replay-score.json"
+./scripts/benchmark_trained.ps1 -Root $Root -Data $DataV2 -Prompts 24 -Adapter $Adapter -AdapterEvaluation "$Root/runs/improvement/frozen-replay" -Output "$Root/runs/improvement/exports-replay"
+~~~
+
 See [the CPU sweep configuration](../configs/cpu_improvement.json), [the locked holdout instructions](independent_evaluation.md) and [machine-readable measurements](../artifacts/cpu_improvement_summary.json).
 
 <!-- /vyaparslm-improvement -->
